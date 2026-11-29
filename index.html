@@ -14,16 +14,16 @@
       --orange-600: #ea580c;
       --red-600: #dc2626;
       --red-500: #ef4444;
-      --red-50: #fef2f2;
+      --red-50: rgba(254, 242, 242, 0.94);
       --amber-600: #d97706;
-      --amber-50: #fffbeb;
+      --amber-50: rgba(255, 251, 235, 0.94);
       --emerald-600: #059669;
-      --emerald-50: #ecfdf5;
+      --emerald-50: rgba(236, 253, 245, 0.94);
       --blue-700: #1d4ed8;
       --blue-600: #2563eb;
-      --blue-50: #eff6ff;
+      --blue-50: rgba(239, 246, 255, 0.94);
       --purple-600: #7c3aed;
-      --purple-50: #f5f3ff;
+      --purple-50: rgba(245, 243, 255, 0.94);
       --slate-50: #f8fafc;
       --slate-100: #f1f5f9;
       --slate-200: #e2e8f0;
@@ -32,24 +32,49 @@
       --slate-500: #64748b;
       --slate-700: #334155;
       --slate-900: #0f172a;
-      --card: #ffffff;
-      --shadow-sm: 0 1px 3px rgba(10, 31, 56, 0.06);
-      --shadow-md: 0 8px 24px rgba(10, 31, 56, 0.08);
-      --shadow-lg: 0 20px 40px rgba(6, 19, 36, 0.18);
-      --radius: 16px;
+      --glass-card: rgba(255, 255, 255, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --shadow-sm: 0 4px 16px rgba(5, 17, 32, 0.08);
+      --shadow-md: 0 12px 30px rgba(5, 17, 32, 0.14);
+      --shadow-lg: 0 24px 50px rgba(5, 17, 32, 0.25);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--slate-100);
       color: var(--slate-900);
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       -webkit-font-smoothing: antialiased;
+      background-color: #07162a;
+      overflow-x: hidden;
+    }
+
+    /* Fixed Scenic Background Layer + Atmospheric Overlay */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transform: scale(1.02);
+      transition: background-image 0.5s ease;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg,
+        rgba(6, 18, 36, 0.45) 0%,
+        rgba(9, 25, 48, 0.58) 45%,
+        rgba(10, 22, 40, 0.72) 100%
+      );
+      backdrop-filter: blur(2px);
     }
 
     svg.ico {
@@ -68,7 +93,8 @@
 
     /* Top Alert Bar */
     .alert-bar {
-      background: linear-gradient(90deg, #991b1b, #dc2626, #b91c1c);
+      background: linear-gradient(90deg, rgba(153, 27, 27, 0.94), rgba(220, 38, 38, 0.94), rgba(185, 28, 28, 0.94));
+      backdrop-filter: blur(10px);
       color: #fff;
       padding: 10px 20px;
       font-size: 13.5px;
@@ -78,13 +104,13 @@
       gap: 12px;
       flex-wrap: wrap;
       text-align: center;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
+      border-bottom: 1px solid rgba(255,255,255,0.18);
     }
     .alert-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255,255,255,0.95);
+      background: rgba(255,255,255,0.96);
       color: #b91c1c;
       font-weight: 800;
       font-size: 11px;
@@ -105,11 +131,14 @@
       50% { transform: scale(1.4); opacity: 0.45; }
     }
 
-    /* Header */
+    /* Glass Header */
     header {
-      background: radial-gradient(circle at top right, #1e4b82 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+      background: linear-gradient(135deg, rgba(10, 31, 56, 0.84), rgba(17, 50, 88, 0.78));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       color: #fff;
       border-bottom: 3px solid var(--orange-500);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
     }
     .header-inner {
       max-width: 1260px;
@@ -130,19 +159,20 @@
       width: 72px;
       height: 72px;
       flex-shrink: 0;
-      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
-      transition: transform 0.25s ease;
+      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .brand-logo:hover { transform: scale(1.04); }
+    .brand-logo:hover { transform: scale(1.06) rotate(-1deg); }
     .brand-title h1 {
       font-size: 20px;
       font-weight: 800;
       letter-spacing: 0.3px;
       line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
     }
     .brand-title p {
       font-size: 13px;
-      color: #cbd5e1;
+      color: #e2e8f0;
       margin-top: 3px;
     }
 
@@ -153,9 +183,9 @@
       flex-wrap: wrap;
     }
     .hotline-pill {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.12);
       backdrop-filter: blur(8px);
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255,255,255,0.22);
       padding: 8px 14px;
       border-radius: 12px;
       font-size: 13px;
@@ -169,8 +199,8 @@
       letter-spacing: 0.5px;
     }
     .admin-status-badge {
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(52, 211, 153, 0.5);
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.55);
       color: #6ee7b7;
       padding: 7px 12px;
       border-radius: 10px;
@@ -181,53 +211,63 @@
       gap: 6px;
     }
 
-    /* Buttons & Links as Buttons */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
       padding: 9px 16px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: none;
       cursor: pointer;
       font-weight: 600;
       font-size: 13.5px;
       font-family: inherit;
       text-decoration: none;
-      transition: all 0.18s ease;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--orange-500); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); }
-    .btn-primary:hover { background: var(--orange-600); transform: translateY(-1px); }
-    .btn-blue { background: var(--blue-600); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
-    .btn-blue:hover { background: var(--blue-700); transform: translateY(-1px); }
-    .btn-navy { background: var(--navy-800); color: #fff; }
-    .btn-navy:hover { background: var(--navy-700); }
-    .btn-glass {
-      background: rgba(255,255,255,0.12);
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #ea580c);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.38);
     }
-    .btn-glass:hover { background: rgba(255,255,255,0.22); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.45); }
+    .btn-blue {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.32);
+    }
+    .btn-blue:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4); }
+    .btn-navy { background: var(--navy-800); color: #fff; }
+    .btn-navy:hover { background: var(--navy-700); transform: translateY(-1px); }
+    .btn-glass {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.24); transform: translateY(-1px); }
     .btn-outline {
-      background: #fff;
+      background: rgba(255,255,255,0.92);
       color: var(--slate-700);
       border: 1px solid var(--slate-200);
     }
-    .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-400); }
+    .btn-outline:hover { background: #fff; border-color: var(--slate-400); transform: translateY(-1px); }
     .btn-danger { background: var(--red-600); color: #fff; }
     .btn-danger:hover { background: #b91c1c; }
     .btn-success { background: var(--emerald-600); color: #fff; }
     .btn-success:hover { background: #047857; }
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
-    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 9px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 7px; }
 
-    /* Navigation */
+    /* Sticky Frosted Navigation with Animated Sliding Indicator */
     nav {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--slate-200);
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 24px rgba(5, 17, 32, 0.12);
       position: sticky;
       top: 0;
       z-index: 60;
@@ -236,57 +276,115 @@
       max-width: 1260px;
       margin: 0 auto;
       padding: 0 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
     }
     .nav-tabs {
       display: flex;
-      gap: 2px;
+      gap: 4px;
       overflow-x: auto;
+      position: relative;
+      scrollbar-width: none;
     }
+    .nav-tabs::-webkit-scrollbar { display: none; }
     .nav-tab {
       background: none;
       border: none;
-      padding: 15px 13px;
-      font-size: 13.5px;
+      padding: 15px 15px;
+      font-size: 13.8px;
       font-weight: 650;
-      color: var(--slate-500);
+      color: var(--slate-700);
       cursor: pointer;
-      border-bottom: 3px solid transparent;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      transition: 0.15s;
+      position: relative;
+      z-index: 2;
+      transition: color 0.22s ease, transform 0.2s ease;
     }
-    .nav-tab:hover { color: var(--navy-800); }
-    .nav-tab.active {
-      color: var(--navy-900);
-      border-bottom-color: var(--orange-500);
+    .nav-tab:hover { color: var(--navy-900); }
+    .nav-tab.active { color: var(--orange-600); font-weight: 750; }
+    .nav-tab.police-tab.active { color: var(--blue-700); }
+
+    /* Animated Sliding Nav Bar */
+    .nav-indicator {
+      position: absolute;
+      bottom: 0;
+      height: 3.5px;
+      border-radius: 99px 99px 0 0;
+      background: linear-gradient(90deg, var(--orange-500), #fb923c);
+      transition: left 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease;
+      z-index: 3;
+      pointer-events: none;
     }
-    .nav-tab.police-tab.active {
-      color: var(--blue-700);
-      border-bottom-color: var(--blue-600);
+    .nav-indicator.police-mode {
+      background: linear-gradient(90deg, var(--blue-600), #60a5fa);
     }
 
-    /* Main */
+    /* Main & Tab Panel Transitions */
     main {
       max-width: 1260px;
       width: 100%;
       margin: 26px auto;
       padding: 0 24px;
       flex: 1;
+      position: relative;
     }
-    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
-    .tab-panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .tab-panel {
+      display: none;
+      will-change: transform, opacity;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    .tab-panel.active.enter-right {
+      animation: tabSlideRight 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-panel.active.enter-left {
+      animation: tabSlideLeft 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes tabSlideRight {
+      0% { opacity: 0; transform: translate3d(38px, 6px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+    @keyframes tabSlideLeft {
+      0% { opacity: 0; transform: translate3d(-38px, 6px, 0) scale(0.985); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Quick Contact Grid */
+    /* Staggered Card Reveal inside Active Tab */
+    .tab-panel.active .em-card,
+    .tab-panel.active .post-card,
+    .tab-panel.active .soum-card,
+    .tab-panel.active .staff-card,
+    .tab-panel.active .card {
+      animation: cardRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .tab-panel.active .em-card:nth-child(1),
+    .tab-panel.active .post-card:nth-child(1),
+    .tab-panel.active .soum-card:nth-child(1),
+    .tab-panel.active .staff-card:nth-child(1) { animation-delay: 0.03s; }
+    .tab-panel.active .em-card:nth-child(2),
+    .tab-panel.active .post-card:nth-child(2),
+    .tab-panel.active .soum-card:nth-child(2),
+    .tab-panel.active .staff-card:nth-child(2) { animation-delay: 0.07s; }
+    .tab-panel.active .em-card:nth-child(3),
+    .tab-panel.active .post-card:nth-child(3),
+    .tab-panel.active .soum-card:nth-child(3),
+    .tab-panel.active .staff-card:nth-child(3) { animation-delay: 0.11s; }
+    .tab-panel.active .em-card:nth-child(4),
+    .tab-panel.active .post-card:nth-child(4),
+    .tab-panel.active .soum-card:nth-child(4),
+    .tab-panel.active .staff-card:nth-child(4) { animation-delay: 0.15s; }
+    .tab-panel.active .soum-card:nth-child(n+5),
+    .tab-panel.active .post-card:nth-child(n+5),
+    .tab-panel.active .staff-card:nth-child(n+5) { animation-delay: 0.19s; }
+
+    @keyframes cardRise {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Glass Cards */
     .emergency-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -294,25 +392,31 @@
       margin-bottom: 24px;
     }
     .em-card {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      transition: 0.18s;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
-    .em-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .em-card:hover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
     .em-card-left { display: flex; flex-direction: column; gap: 3px; }
     .em-card-label { font-size: 12.5px; color: var(--slate-500); font-weight: 600; }
     .em-card-num { font-size: 21px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.3px; }
     .em-icon-box {
       width: 48px;
       height: 48px;
-      border-radius: 13px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -325,11 +429,13 @@
 
     /* Toolbar */
     .toolbar {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       padding: 18px;
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
       margin-bottom: 24px;
       display: flex;
       flex-direction: column;
@@ -358,17 +464,17 @@
     .search-box input {
       width: 100%;
       padding: 10px 14px 10px 40px;
-      border: 1px solid var(--slate-200);
-      border-radius: 11px;
+      border: 1px solid rgba(203, 213, 225, 0.8);
+      border-radius: 12px;
       font-size: 14px;
-      background: var(--slate-50);
-      transition: 0.15s;
+      background: rgba(255, 255, 255, 0.85);
+      transition: 0.18s;
     }
     .search-box input:focus {
       outline: none;
       background: #fff;
       border-color: var(--navy-700);
-      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.1);
+      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.12);
     }
 
     .filter-pills {
@@ -382,23 +488,25 @@
       gap: 6px;
       padding: 7px 14px;
       border-radius: 999px;
-      border: 1px solid var(--slate-200);
-      background: var(--slate-50);
+      border: 1px solid rgba(203, 213, 225, 0.7);
+      background: rgba(255, 255, 255, 0.75);
       color: var(--slate-700);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
+      transition: all 0.18s ease;
     }
-    .pill:hover { background: var(--slate-200); }
+    .pill:hover { background: #fff; transform: translateY(-1px); }
     .pill.active {
       background: var(--navy-900);
       color: #fff;
       border-color: var(--navy-900);
+      box-shadow: 0 4px 12px rgba(10, 31, 56, 0.22);
     }
     .pill.police-pill.active {
       background: var(--blue-700);
       border-color: var(--blue-700);
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
     }
     .pill-count {
       background: rgba(0,0,0,0.08);
@@ -415,19 +523,25 @@
       gap: 20px;
     }
     .post-card {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .post-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .post-card:hover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
     .post-card.pinned {
       border: 2px solid var(--red-500);
-      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.1);
+      box-shadow: 0 10px 26px rgba(220, 38, 38, 0.18);
     }
     .post-img {
       width: 100%;
@@ -466,7 +580,7 @@
     .cat-info { background: var(--emerald-50); color: var(--emerald-600); }
     .cat-purple { background: var(--purple-50); color: var(--purple-600); }
 
-    .post-date { font-size: 12px; color: var(--slate-400); font-weight: 500; }
+    .post-date { font-size: 12px; color: var(--slate-500); font-weight: 500; }
     .post-title { font-size: 17px; font-weight: 750; color: var(--navy-900); line-height: 1.35; }
     .post-excerpt {
       font-size: 14px;
@@ -480,7 +594,7 @@
     .post-footer {
       margin-top: auto;
       padding-top: 12px;
-      border-top: 1px solid var(--slate-100);
+      border-top: 1px solid rgba(226, 232, 240, 0.8);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -497,20 +611,26 @@
       gap: 16px;
     }
     .soum-card {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
       padding: 18px;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
       gap: 10px;
-      transition: 0.18s;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .soum-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .soum-card:hover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
     .soum-card.highlight {
       border: 2px solid var(--orange-500);
-      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 45%);
+      background: rgba(255, 250, 244, 0.94);
     }
     .soum-card-head {
       display: flex;
@@ -518,24 +638,16 @@
       justify-content: space-between;
       gap: 8px;
     }
-    .soum-name {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--navy-900);
-    }
-    .soum-unit {
-      font-size: 12.5px;
-      color: var(--slate-500);
-      font-weight: 600;
-    }
+    .soum-name { font-size: 17px; font-weight: 800; color: var(--navy-900); }
+    .soum-unit { font-size: 12.5px; color: var(--slate-500); font-weight: 600; }
     .soum-phones {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      background: var(--slate-50);
+      background: rgba(248, 250, 252, 0.85);
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid var(--slate-100);
+      border: 1px solid var(--slate-200);
     }
     .soum-phone-row {
       display: flex;
@@ -544,11 +656,7 @@
       gap: 8px;
       font-size: 13.5px;
     }
-    .soum-phone-num {
-      font-weight: 800;
-      color: var(--navy-900);
-      font-size: 15px;
-    }
+    .soum-phone-num { font-weight: 800; color: var(--navy-900); font-size: 15px; }
     .soum-card-footer {
       margin-top: auto;
       display: flex;
@@ -561,7 +669,10 @@
 
     /* Section Banners */
     .section-banner {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      background: linear-gradient(135deg, rgba(10, 31, 56, 0.88), rgba(26, 71, 122, 0.84));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       color: #fff;
       padding: 22px 24px;
       border-radius: var(--radius);
@@ -574,7 +685,7 @@
       box-shadow: var(--shadow-md);
     }
     .section-banner.police-banner {
-      background: linear-gradient(135deg, #0b1c3e, #1e3a8a, #1d4ed8);
+      background: linear-gradient(135deg, rgba(11, 28, 62, 0.9), rgba(30, 58, 138, 0.86), rgba(29, 78, 216, 0.84));
       border-bottom: 3px solid #60a5fa;
     }
     .section-banner h2 { font-size: 20px; font-weight: 800; }
@@ -587,9 +698,14 @@
       gap: 12px;
       margin: 28px 0 16px;
       flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--glass-border);
     }
     .sub-heading h3 {
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 800;
       color: var(--navy-900);
       display: flex;
@@ -604,16 +720,22 @@
       gap: 20px;
     }
     .staff-card {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .staff-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .staff-card:hover {
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
     .staff-card-top {
       background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
       height: 76px;
@@ -627,9 +749,9 @@
       background: linear-gradient(135deg, #0f172a, #1e40af);
     }
     .staff-badge {
-      background: rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.18);
       backdrop-filter: blur(6px);
-      border: 1px solid rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.28);
       color: #fff;
       font-size: 11px;
       font-weight: 700;
@@ -681,7 +803,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: var(--slate-50);
+      background: #fff;
       border: 1px solid var(--slate-200);
       padding: 7px 14px;
       border-radius: 10px;
@@ -689,12 +811,13 @@
       font-weight: 700;
       color: var(--navy-900);
       text-decoration: none;
+      transition: 0.15s;
     }
-    .staff-phone:hover { background: var(--slate-100); }
+    .staff-phone:hover { background: var(--slate-100); transform: translateY(-1px); }
     .staff-actions {
       margin-top: 12px;
       padding-top: 12px;
-      border-top: 1px solid var(--slate-100);
+      border-top: 1px solid var(--slate-200);
       display: flex;
       justify-content: center;
       gap: 8px;
@@ -707,11 +830,13 @@
       gap: 22px;
     }
     .card {
-      background: var(--card);
+      background: var(--glass-card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow-sm);
-      border: 1px solid var(--slate-200);
+      border: 1px solid var(--glass-border);
     }
     .card-header {
       display: flex;
@@ -720,7 +845,7 @@
       gap: 10px;
       margin-bottom: 16px;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--slate-100);
+      border-bottom: 1px solid rgba(203, 213, 225, 0.6);
     }
     .card-header h2 {
       font-size: 17.5px;
@@ -732,7 +857,7 @@
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .info-item {
       padding: 12px 14px;
-      background: var(--slate-50);
+      background: rgba(255, 255, 255, 0.78);
       border-radius: 12px;
       border-left: 3px solid var(--orange-500);
       font-size: 14px;
@@ -766,7 +891,7 @@
       outline: none;
       background: #fff;
       border-color: var(--navy-700);
-      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.1);
+      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.12);
     }
     textarea.form-control { min-height: 105px; resize: vertical; }
 
@@ -774,8 +899,8 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(6, 19, 36, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(5, 17, 32, 0.68);
+      backdrop-filter: blur(6px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -784,20 +909,20 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      background: #fff;
-      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 20px;
       max-width: 600px;
       width: 100%;
       max-height: 90vh;
       overflow-y: auto;
       padding: 24px;
       box-shadow: var(--shadow-lg);
-      animation: modalPop 0.18s ease;
+      animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .modal.modal-sm { max-width: 430px; }
+    .modal.modal-sm { max-width: 440px; }
     @keyframes modalPop {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
+      from { opacity: 0; transform: scale(0.94) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-header {
       display: flex;
@@ -858,7 +983,8 @@
       gap: 10px;
     }
     .toast {
-      background: var(--navy-900);
+      background: rgba(10, 31, 56, 0.94);
+      backdrop-filter: blur(10px);
       color: #fff;
       padding: 12px 18px;
       border-radius: 12px;
@@ -869,7 +995,7 @@
       align-items: center;
       gap: 10px;
       border-left: 4px solid var(--orange-500);
-      animation: slideIn 0.2s ease;
+      animation: slideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes slideIn {
       from { opacity: 0; transform: translateX(24px); }
@@ -890,19 +1016,21 @@
       grid-column: 1 / -1;
       text-align: center;
       padding: 44px 20px;
-      background: #fff;
+      background: var(--glass-card);
+      backdrop-filter: blur(12px);
       border-radius: var(--radius);
       border: 1px dashed var(--slate-300);
       color: var(--slate-500);
     }
 
     footer {
-      background: var(--navy-950);
-      color: var(--slate-400);
+      background: rgba(5, 17, 32, 0.88);
+      backdrop-filter: blur(14px);
+      color: var(--slate-300);
       margin-top: 48px;
       padding: 26px 24px;
       font-size: 13px;
-      border-top: 1px solid rgba(255,255,255,0.08);
+      border-top: 1px solid rgba(255,255,255,0.1);
     }
     .footer-inner {
       max-width: 1260px;
@@ -917,11 +1045,15 @@
     @media (max-width: 640px) {
       .brand-title h1 { font-size: 16px; }
       .posts-grid, .staff-grid, .soums-grid { grid-template-columns: 1fr; }
-      .header-inner, .nav-inner, main { padding-left: 16px; padding-right: 16px; }
+      .header-inner, .nav-inner, main { padding-left: 14px; padding-right: 14px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- АРЫН ДЭВСГЭР ЗУРАГ БА УУСАЛТ -->
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="bg-overlay"></div>
 
   <!-- ЯАРАЛТАЙ СЭРЭМЖЛҮҮЛЭГ -->
   <div class="alert-bar">
@@ -992,9 +1124,14 @@
           Админ эрх (Засах)
         </button>
 
+        <button class="btn btn-glass admin-only" onclick="openBgModal()">
+          <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+          Арын зураг
+        </button>
+
         <span class="admin-status-badge admin-only">
           <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
-          Засах эрх нээлттэй
+          Нээлттэй
         </span>
         <button class="btn btn-glass admin-only" onclick="lockAdmin()">
           <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
@@ -1007,31 +1144,32 @@
   <!-- ЦЭС -->
   <nav>
     <div class="nav-inner">
-      <div class="nav-tabs">
-        <button class="nav-tab active" onclick="switchTab('news', this)">
+      <div class="nav-tabs" id="navTabs">
+        <button class="nav-tab active" data-tab="news" onclick="switchTab('news', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
           Мэдээ, Сэрэмжлүүлэг
         </button>
-        <button class="nav-tab" onclick="switchTab('soums', this)">
+        <button class="nav-tab" data-tab="soums" onclick="switchTab('soums', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           Сумдын Онцгой байдал
         </button>
-        <button class="nav-tab" onclick="switchTab('staff', this)">
+        <button class="nav-tab" data-tab="staff" onclick="switchTab('staff', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           ОБА Албан хаагчид
         </button>
-        <button class="nav-tab police-tab" onclick="switchTab('police', this)">
+        <button class="nav-tab police-tab" data-tab="police" onclick="switchTab('police', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
           Цагдаагийн тасаг
         </button>
-        <button class="nav-tab" onclick="switchTab('sumInfo', this)">
+        <button class="nav-tab" data-tab="sumInfo" onclick="switchTab('sumInfo', this)">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           Сумын мэдээлэл
         </button>
-        <button class="nav-tab" onclick="switchTab('report', this)">
+        <button class="nav-tab" data-tab="report" onclick="switchTab('report', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           Дуудлага өгөх
         </button>
+        <div class="nav-indicator" id="navIndicator"></div>
       </div>
     </div>
   </nav>
@@ -1076,10 +1214,8 @@
         </div>
       </div>
 
-      <!-- Аймгийн хэмжээний гол шуурхай дугаарууд -->
       <div class="emergency-grid" id="aimagCentralGrid"></div>
 
-      <!-- Хайлт ба шүүлт -->
       <div class="toolbar">
         <div class="toolbar-top">
           <div class="search-box">
@@ -1160,7 +1296,7 @@
 
       <div class="posts-grid" id="casesGrid"></div>
 
-      <div class="sub-heading" style="margin-top:36px;">
+      <div class="sub-heading" style="margin-top:32px;">
         <h3>
           <svg class="ico" style="color:var(--blue-600);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           Цагдаагийн тасгийн албан хаагчид
@@ -1235,7 +1371,7 @@
       </div>
       <form onsubmit="verifyPin(event)">
         <p style="font-size:13.5px; color:var(--slate-500); margin-bottom:14px;">
-          Мэдээлэл засах, устгах, албан хаагч нэмэх, сумдын утасны дугаар өөрчлөхийн тулд 4 оронтой нууц кодыг оруулна уу.
+          Мэдээлэл засах, устгах, албан хаагч нэмэх, арын зураг болон сумдын дугаар өөрчлөхийн тулд 4 оронтой нууц кодыг оруулна уу.
         </p>
         <div class="form-group">
           <input type="password" id="pinInput" class="form-control pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" required />
@@ -1246,6 +1382,27 @@
           <button type="submit" class="btn btn-primary">Нэвтрэх</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- АРЫН ДЭВСГЭР ЗУРАГ СОЛИХ МОДАЛ (1205) -->
+  <div class="modal-backdrop" id="bgModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Вэбсайтын арын зураг солих</h3>
+        <button class="modal-close" onclick="closeModal('bgModal')">&times;</button>
+      </div>
+      <p style="font-size:13.5px; color:var(--slate-500); margin-bottom:14px;">
+        Та өөрийн компьютер, утаснаас дурын зургийг (сумын байгаль, албаны зураг г.м) вэбсайтын арын дэвсгэр болгон тавьж болно.
+      </p>
+      <div class="form-group">
+        <label>Шинэ зураг сонгох</label>
+        <input type="file" id="bgImageInput" class="form-control" accept="image/*" onchange="handleBgUpload(event)" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:space-between; margin-top:18px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="resetBgImage()">Анхны байгалийн зураг болгох</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('bgModal')">Болсон</button>
+      </div>
     </div>
   </div>
 
@@ -1394,7 +1551,7 @@
     </div>
   </div>
 
-  <!-- СУМЫН ОНЦГОЙ БАЙДЛЫН ДУГААР НЭМЭХ / ЗАСАХ МОДАЛ (1205) -->
+  <!-- СУМЫН ОНЦГОЙ БАЙДЛЫН ДУГААР НЭМЭХ / ЗАСАХ МОДАЛ -->
   <div class="modal-backdrop" id="soumModal">
     <div class="modal modal-sm">
       <div class="modal-header">
@@ -1489,7 +1646,67 @@
 
   <script>
     const ADMIN_CODE = '1205';
-    const STORAGE_KEY = 'buregkhangai_ob_portal_v5';
+    const STORAGE_KEY = 'buregkhangai_ob_portal_v6';
+    const TAB_ORDER = ['news', 'soums', 'staff', 'police', 'sumInfo', 'report'];
+
+    // Бүрэгхангай / Булган уулс, үүрийн туяа, Орхон-Туул голыг дүрсэлсэн үндсэн байгалийн зураг (Offline ч ажиллана)
+    const DEFAULT_SCENIC_BG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#061224"/>
+            <stop offset="35%" stop-color="#0f2c52"/>
+            <stop offset="68%" stop-color="#2c4e78"/>
+            <stop offset="88%" stop-color="#b95a2a"/>
+            <stop offset="100%" stop-color="#e89242"/>
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="62%" cy="62%" r="42%">
+            <stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/>
+            <stop offset="40%" stop-color="#f97316" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#243f66"/>
+            <stop offset="100%" stop-color="#142847"/>
+          </linearGradient>
+          <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#152b4a"/>
+            <stop offset="100%" stop-color="#0c1c34"/>
+          </linearGradient>
+          <linearGradient id="m3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b182e"/>
+            <stop offset="100%" stop-color="#050d1a"/>
+          </linearGradient>
+          <linearGradient id="river" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#1e4e79"/>
+            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.5"/>
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky)"/>
+        <circle cx="992" cy="540" r="420" fill="url(#sunGlow)"/>
+        <!-- Subtle stars -->
+        <g fill="#ffffff" opacity="0.45">
+          <circle cx="140" cy="95" r="1.5"/><circle cx="310" cy="60" r="1.2"/>
+          <circle cx="480" cy="130" r="1.8"/><circle cx="710" cy="75" r="1.3"/>
+          <circle cx="890" cy="110" r="1.6"/><circle cx="1140" cy="65" r="1.4"/>
+          <circle cx="1360" cy="140" r="1.8"/><circle cx="1480" cy="80" r="1.2"/>
+          <circle cx="220" cy="190" r="1.1"/><circle cx="1230" cy="180" r="1.2"/>
+        </g>
+        <!-- Distant misty mountain range -->
+        <path d="M0 560 L180 455 L340 505 L520 400 L690 475 L880 375 L1080 470 L1270 390 L1460 465 L1600 420 L1600 900 L0 900 Z" fill="url(#m1)" opacity="0.88"/>
+        <!-- Mid Darkhan Khairkhan ridge -->
+        <path d="M0 615 L140 535 L290 570 L460 465 L650 555 L820 450 L1020 535 L1210 470 L1400 545 L1600 495 L1600 900 L0 900 Z" fill="url(#m2)"/>
+        <!-- Atmospheric valley mist -->
+        <rect y="560" width="1600" height="140" fill="#fde68a" opacity="0.06"/>
+        <!-- Foreground ridge & valley -->
+        <path d="M0 660 L210 595 L420 645 L680 575 L940 650 L1180 585 L1420 640 L1600 605 L1600 900 L0 900 Z" fill="url(#m3)"/>
+        <!-- Shimmering Orkhon/Tuul river curve -->
+        <path d="M0 770 Q380 715 720 765 T1600 735 L1600 775 Q1160 825 720 795 T0 815 Z" fill="url(#river)" opacity="0.55"/>
+        <!-- Foreground silhouette pines -->
+        <path d="M0 900 L0 740 L35 765 L65 710 L95 760 L130 705 L160 765 L195 730 L230 785 L270 740 L310 795 L1600 845 L1600 900 Z" fill="#030914"/>
+      </svg>
+    `);
 
     const ICONS = {
       urgent:   `<svg class="ico" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>`,
@@ -1540,6 +1757,7 @@
     };
 
     const DEFAULT_STATE = {
+      customBgImage: '',
       siteTitle: 'БҮРЭГХАНГАЙ СУМЫН ОНЦГОЙ БАЙДАЛ & ЦАГДААГИЙН АЛБА',
       siteSubtitle: 'Булган аймаг • Сумын Онцгой комисс болон Цагдаагийн тасгийн нэгдсэн цахим хуудас',
       headerHotline: '7034-101 / 105',
@@ -1706,6 +1924,7 @@
 
     let state = {};
     let isAdmin = false;
+    let activeTabIndex = 0;
     let currentFilter = 'all';
     let currentCaseFilter = 'all';
     let currentSoumFilter = 'all';
@@ -1717,6 +1936,7 @@
 
       const saved =
         localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('buregkhangai_ob_portal_v5') ||
         localStorage.getItem('buregkhangai_ob_portal_v4') ||
         localStorage.getItem('buregkhangai_ob_portal_v3') ||
         localStorage.getItem('buregkhangai_ob_portal_v2');
@@ -1742,8 +1962,23 @@
         setAdminMode(true, false);
       }
 
+      applyBackground();
       renderFilterPills();
       renderAll();
+
+      // Цэсний гүйх шугамыг эхлүүлэх
+      const activeBtn = document.querySelector('.nav-tab.active');
+      if (activeBtn) requestAnimationFrame(() => updateNavIndicator(activeBtn));
+      window.addEventListener('resize', () => {
+        const curBtn = document.querySelector('.nav-tab.active');
+        if (curBtn) updateNavIndicator(curBtn);
+      });
+    }
+
+    function applyBackground() {
+      const layer = document.getElementById('bgLayer');
+      const bgSrc = state.customBgImage ? state.customBgImage : DEFAULT_SCENIC_BG;
+      layer.style.backgroundImage = `url("${bgSrc}")`;
     }
 
     function saveState() {
@@ -1778,6 +2013,36 @@
       renderCases();
       renderSumSections();
       renderReports();
+    }
+
+    // Цэс хоорондын чиглэлтэй шилжилт ба гүйх шугам
+    function updateNavIndicator(btn) {
+      const ind = document.getElementById('navIndicator');
+      if (!ind || !btn) return;
+      ind.style.left = btn.offsetLeft + 'px';
+      ind.style.width = btn.offsetWidth + 'px';
+      ind.classList.toggle('police-mode', btn.classList.contains('police-tab'));
+    }
+
+    function switchTab(tabName, btn) {
+      const newIndex = TAB_ORDER.indexOf(tabName);
+      if (newIndex === activeTabIndex && document.getElementById('tab-' + tabName).classList.contains('active')) {
+        return;
+      }
+      const direction = newIndex >= activeTabIndex ? 'enter-right' : 'enter-left';
+      activeTabIndex = newIndex;
+
+      document.querySelectorAll('.tab-panel').forEach(el => {
+        el.classList.remove('active', 'enter-right', 'enter-left');
+      });
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+
+      const panel = document.getElementById('tab-' + tabName);
+      void panel.offsetWidth; // Animation-ийг дахин эхлүүлэх
+      panel.classList.add('active', direction);
+      btn.classList.add('active');
+      updateNavIndicator(btn);
+      btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
 
     // Админ эрх (1205)
@@ -1820,19 +2085,54 @@
       return true;
     }
 
-    function switchTab(tabName, btn) {
-      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      btn.classList.add('active');
+    // Арын зураг солих
+    function openBgModal() {
+      if (!requireAdmin()) return;
+      document.getElementById('bgImageInput').value = '';
+      document.getElementById('bgModal').classList.add('open');
     }
 
-    // Утасны дугаар цэвэрлэгч (tel: холбоос үүсгэх)
+    function handleBgUpload(event) {
+      if (!requireAdmin()) return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_W = 1500;
+          let w = img.width, h = img.height;
+          if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const backup = state.customBgImage;
+          state.customBgImage = canvas.toDataURL('image/jpeg', 0.78);
+          if (!saveState()) {
+            state.customBgImage = backup;
+            return;
+          }
+          applyBackground();
+          showToast('Вэбсайтын арын зураг шинэчлэгдлээ!');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetBgImage() {
+      if (!requireAdmin()) return;
+      state.customBgImage = '';
+      saveState();
+      applyBackground();
+      closeModal('bgModal');
+      showToast('Анхны байгалийн зураг сэргээгдлээ.');
+    }
+
     function cleanTel(phoneStr) {
       return String(phoneStr).replace(/[^0-9+]/g, '');
     }
 
-    // Картууд зурах (Нүүр, Аймгийн төв, Цагдаа)
     function renderCardGrid(containerId, list, groupType) {
       document.getElementById(containerId).innerHTML = list.map(c => {
         const telVal = cleanTel(c.number.split('/')[0]);
@@ -1854,17 +2154,11 @@
       }).join('');
     }
 
-    function renderEmergencyCards() {
-      renderCardGrid('emergencyGrid', state.emergencyCards, 'emergency');
-    }
-    function renderAimagCentralCards() {
-      renderCardGrid('aimagCentralGrid', state.aimagCentralCards, 'aimagCentral');
-    }
-    function renderPoliceContacts() {
-      renderCardGrid('policeContactGrid', state.policeContacts, 'police');
-    }
+    function renderEmergencyCards() { renderCardGrid('emergencyGrid', state.emergencyCards, 'emergency'); }
+    function renderAimagCentralCards() { renderCardGrid('aimagCentralGrid', state.aimagCentralCards, 'aimagCentral'); }
+    function renderPoliceContacts() { renderCardGrid('policeContactGrid', state.policeContacts, 'police'); }
 
-    // БУЛГАН АЙМГИЙН БҮХ СУМДЫН ОНЦГОЙ БАЙДЛЫН УТАС
+    // СУМДЫН ОНЦГОЙ БАЙДАЛ
     function setSoumFilter(filter, btn) {
       currentSoumFilter = filter;
       document.querySelectorAll('#soumFilterPills .pill').forEach(p => p.classList.remove('active'));
@@ -1969,18 +2263,14 @@
       } else {
         state.aimagSoums.push({ id: 'sm_' + Date.now(), name, unit, type, phone1, phone2, note, highlight: false });
       }
-      saveState();
-      closeModal('soumModal');
-      renderSoums();
+      saveState(); closeModal('soumModal'); renderSoums();
       showToast('Сумын мэдээлэл хадгалагдлаа.');
     }
 
     function deleteSoum(id) {
       if (!requireAdmin()) return;
       state.aimagSoums = state.aimagSoums.filter(x => x.id !== id);
-      saveState();
-      renderSoums();
-      showToast('Сумын бүртгэл устгагдлаа.');
+      saveState(); renderSoums(); showToast('Сумын бүртгэл устгагдлаа.');
     }
 
     // Мэдээ, Постууд
@@ -1996,11 +2286,7 @@
       `).join('');
     }
 
-    function setFilter(cat) {
-      currentFilter = cat;
-      renderFilterPills();
-      renderPosts();
-    }
+    function setFilter(cat) { currentFilter = cat; renderFilterPills(); renderPosts(); }
 
     function renderPosts() {
       const grid = document.getElementById('postsGrid');
@@ -2110,10 +2396,7 @@
       showToast(id ? 'Мэдээ шинэчлэгдлээ.' : 'Шинэ пост амжилттай нийтлэгдлээ!');
     }
 
-    function editPost(id) {
-      const p = state.posts.find(x => x.id === id);
-      if (p) openPostModal(p);
-    }
+    function editPost(id) { const p = state.posts.find(x => x.id === id); if (p) openPostModal(p); }
 
     function deletePost(id) {
       if (!requireAdmin()) return;
@@ -2125,9 +2408,7 @@
     function renderCaseFilterPills() {
       const counts = { all: state.policeCases.length };
       Object.keys(CASE_CATEGORIES).forEach(k => counts[k] = 0);
-      state.policeCases.forEach(c => {
-        if (counts[c.category] !== undefined) counts[c.category]++;
-      });
+      state.policeCases.forEach(c => { if (counts[c.category] !== undefined) counts[c.category]++; });
 
       const items = [
         { key: 'all', label: 'Бүх хэрэг', icon: '' },
@@ -2140,11 +2421,7 @@
       `).join('');
     }
 
-    function setCaseFilter(cat) {
-      currentCaseFilter = cat;
-      renderCaseFilterPills();
-      renderCases();
-    }
+    function setCaseFilter(cat) { currentCaseFilter = cat; renderCaseFilterPills(); renderCases(); }
 
     function renderCases() {
       const grid = document.getElementById('casesGrid');
@@ -2234,10 +2511,7 @@
         });
       }
 
-      saveState();
-      closeModal('caseModal');
-      renderCaseFilterPills();
-      renderCases();
+      saveState(); closeModal('caseModal'); renderCaseFilterPills(); renderCases();
       showToast(id ? 'Хэргийн мэдээлэл шинэчлэгдлээ.' : 'Шинэ хэрэг, мэдээлэл бүртгэгдлээ.');
     }
 
@@ -2277,7 +2551,7 @@
       document.getElementById('viewModal').classList.add('open');
     }
 
-    // АЛБАН ХААГЧИД (ОБА болон ЦАГДАА)
+    // АЛБАН ХААГЧИД
     function renderStaff(group) {
       const list = group === 'police' ? state.policeStaff : state.staff;
       const grid = document.getElementById(group === 'police' ? 'policeStaffGrid' : 'staffGrid');
@@ -2369,9 +2643,7 @@
       if (!requireAdmin()) return;
       if (group === 'police') state.policeStaff = state.policeStaff.filter(s => s.id !== id);
       else state.staff = state.staff.filter(s => s.id !== id);
-      saveState();
-      renderStaff(group);
-      showToast('Албан хаагчийг устгалаа.');
+      saveState(); renderStaff(group); showToast('Албан хаагчийг устгалаа.');
     }
 
     function openEditStaffBannerModal(group) {
@@ -2396,7 +2668,6 @@
       });
     }
 
-    // Зураг боловсруулах
     function handleImageUpload(event, target) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2472,9 +2743,7 @@
         status: 'pending',
         createdAt: new Date().toISOString()
       });
-      saveState();
-      e.target.reset();
-      renderReports();
+      saveState(); e.target.reset(); renderReports();
       showToast('Таны мэдээлэл амжилттай бүртгэгдлээ!');
     }
 
@@ -2487,7 +2756,7 @@
       list.innerHTML = state.reports.map(r => {
         const isDone = r.status === 'done';
         return `
-          <div style="background:var(--slate-50); padding:14px; border-radius:12px; border:1px solid var(--slate-200);">
+          <div style="background:rgba(255,255,255,0.82); padding:14px; border-radius:12px; border:1px solid var(--slate-200);">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
               <div><strong>${escapeHTML(r.name)}</strong> • <span style="color:var(--slate-500); font-size:13px;">${escapeHTML(r.phone)}</span></div>
               <span class="rep-status ${isDone ? 'done' : 'pending'}">${isDone ? 'Шийдвэрлэсэн' : 'Хүлээгдэж буй'}</span>
@@ -2532,10 +2801,7 @@
       `;
       form.onsubmit = function(e) {
         e.preventDefault();
-        onSubmit();
-        saveState();
-        renderAll();
-        closeModal('genericEditModal');
+        onSubmit(); saveState(); renderAll(); closeModal('genericEditModal');
         showToast('Мэдээлэл хадгалагдлаа.');
       };
       document.getElementById('genericEditModal').classList.add('open');
@@ -2655,7 +2921,7 @@
           const parsed = JSON.parse(e.target.result);
           if (parsed && Array.isArray(parsed.posts)) {
             state = { ...structuredClone(DEFAULT_STATE), ...parsed };
-            saveState(); renderAll();
+            saveState(); applyBackground(); renderAll();
             showToast('Бүх мэдээллийг амжилттай сэргээлээ!');
           } else showToast('Файлын бүтэц буруу байна.');
         } catch (err) { showToast('Алдаатай файл байна.'); }
@@ -2690,5 +2956,3 @@
   </script>
 </body>
 </html>
-
-
