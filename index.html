@@ -1,0 +1,2694 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Булган аймаг, Бүрэгхангай сум — Онцгой байдал & Цагдаагийн алба</title>
+  <style>
+    :root {
+      --navy-950: #051120;
+      --navy-900: #0a1f38;
+      --navy-800: #113258;
+      --navy-700: #1a477a;
+      --orange-500: #f97316;
+      --orange-600: #ea580c;
+      --red-600: #dc2626;
+      --red-500: #ef4444;
+      --red-50: #fef2f2;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --blue-700: #1d4ed8;
+      --blue-600: #2563eb;
+      --blue-50: #eff6ff;
+      --purple-600: #7c3aed;
+      --purple-50: #f5f3ff;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --card: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(10, 31, 56, 0.06);
+      --shadow-md: 0 8px 24px rgba(10, 31, 56, 0.08);
+      --shadow-lg: 0 20px 40px rgba(6, 19, 36, 0.18);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    svg.ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .admin-only { display: none !important; }
+    body.is-admin .admin-only { display: inline-flex !important; }
+
+    /* Top Alert Bar */
+    .alert-bar {
+      background: linear-gradient(90deg, #991b1b, #dc2626, #b91c1c);
+      color: #fff;
+      padding: 10px 20px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.95);
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background: #dc2626;
+      border-radius: 50%;
+      animation: pulseDot 1.5s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.45; }
+    }
+
+    /* Header */
+    header {
+      background: radial-gradient(circle at top right, #1e4b82 0%, var(--navy-900) 55%, var(--navy-950) 100%);
+      color: #fff;
+      border-bottom: 3px solid var(--orange-500);
+    }
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.45));
+      transition: transform 0.25s ease;
+    }
+    .brand-logo:hover { transform: scale(1.04); }
+    .brand-title h1 {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      line-height: 1.25;
+    }
+    .brand-title p {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hotline-pill {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hotline-pill strong {
+      color: #fde047;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+    .admin-status-badge {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #6ee7b7;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Buttons & Links as Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      font-family: inherit;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--orange-500); color: #fff; box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3); }
+    .btn-primary:hover { background: var(--orange-600); transform: translateY(-1px); }
+    .btn-blue { background: var(--blue-600); color: #fff; box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25); }
+    .btn-blue:hover { background: var(--blue-700); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy-800); color: #fff; }
+    .btn-navy:hover { background: var(--navy-700); }
+    .btn-glass {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.22); }
+    .btn-outline {
+      background: #fff;
+      color: var(--slate-700);
+      border: 1px solid var(--slate-200);
+    }
+    .btn-outline:hover { background: var(--slate-50); border-color: var(--slate-400); }
+    .btn-danger { background: var(--red-600); color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+    .btn-success { background: var(--emerald-600); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      background: none;
+      border: none;
+      padding: 15px 13px;
+      font-size: 13.5px;
+      font-weight: 650;
+      color: var(--slate-500);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+    .nav-tab:hover { color: var(--navy-800); }
+    .nav-tab.active {
+      color: var(--navy-900);
+      border-bottom-color: var(--orange-500);
+    }
+    .nav-tab.police-tab.active {
+      color: var(--blue-700);
+      border-bottom-color: var(--blue-600);
+    }
+
+    /* Main */
+    main {
+      max-width: 1260px;
+      width: 100%;
+      margin: 26px auto;
+      padding: 0 24px;
+      flex: 1;
+    }
+    .tab-panel { display: none; animation: fadeIn 0.2s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Quick Contact Grid */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .em-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.18s;
+    }
+    .em-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .em-card-left { display: flex; flex-direction: column; gap: 3px; }
+    .em-card-label { font-size: 12.5px; color: var(--slate-500); font-weight: 600; }
+    .em-card-num { font-size: 21px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.3px; }
+    .em-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .em-icon-box.fire { background: var(--red-50); color: var(--red-600); }
+    .em-icon-box.police { background: var(--blue-50); color: var(--blue-600); }
+    .em-icon-box.med { background: var(--emerald-50); color: var(--emerald-600); }
+    .em-icon-box.sum { background: #fff7ed; color: var(--orange-600); }
+
+    /* Toolbar */
+    .toolbar {
+      background: var(--card);
+      padding: 18px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .toolbar-top {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      position: relative;
+    }
+    .search-box svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--slate-400);
+      pointer-events: none;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border: 1px solid var(--slate-200);
+      border-radius: 11px;
+      font-size: 14px;
+      background: var(--slate-50);
+      transition: 0.15s;
+    }
+    .search-box input:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.1);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+      color: var(--slate-700);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill:hover { background: var(--slate-200); }
+    .pill.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+    .pill.police-pill.active {
+      background: var(--blue-700);
+      border-color: var(--blue-700);
+    }
+    .pill-count {
+      background: rgba(0,0,0,0.08);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+    .pill.active .pill-count { background: rgba(255,255,255,0.22); }
+
+    /* Posts & Cases Grid */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .post-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+    .post-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .post-card.pinned {
+      border: 2px solid var(--red-500);
+      box-shadow: 0 8px 20px rgba(220, 38, 38, 0.1);
+    }
+    .post-img {
+      width: 100%;
+      height: 205px;
+      object-fit: cover;
+      background: var(--slate-200);
+      display: block;
+    }
+    .post-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+    .post-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .cat-urgent { background: var(--red-50); color: var(--red-600); }
+    .cat-weather { background: var(--amber-50); color: var(--amber-600); }
+    .cat-disaster { background: #fff7ed; color: #c2410c; }
+    .cat-winter { background: var(--blue-50); color: var(--blue-600); }
+    .cat-info { background: var(--emerald-50); color: var(--emerald-600); }
+    .cat-purple { background: var(--purple-50); color: var(--purple-600); }
+
+    .post-date { font-size: 12px; color: var(--slate-400); font-weight: 500; }
+    .post-title { font-size: 17px; font-weight: 750; color: var(--navy-900); line-height: 1.35; }
+    .post-excerpt {
+      font-size: 14px;
+      color: var(--slate-700);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+    }
+    .post-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .post-author { font-size: 12px; color: var(--slate-500); font-weight: 600; }
+    .post-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    /* Soums Directory Grid */
+    .soums-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .soum-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: 0.18s;
+    }
+    .soum-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .soum-card.highlight {
+      border: 2px solid var(--orange-500);
+      background: linear-gradient(180deg, #fffaf5 0%, #ffffff 45%);
+    }
+    .soum-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .soum-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+    .soum-unit {
+      font-size: 12.5px;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+    .soum-phones {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--slate-50);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--slate-100);
+    }
+    .soum-phone-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 13.5px;
+    }
+    .soum-phone-num {
+      font-weight: 800;
+      color: var(--navy-900);
+      font-size: 15px;
+    }
+    .soum-card-footer {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+    }
+
+    /* Section Banners */
+    .section-banner {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      color: #fff;
+      padding: 22px 24px;
+      border-radius: var(--radius);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-md);
+    }
+    .section-banner.police-banner {
+      background: linear-gradient(135deg, #0b1c3e, #1e3a8a, #1d4ed8);
+      border-bottom: 3px solid #60a5fa;
+    }
+    .section-banner h2 { font-size: 20px; font-weight: 800; }
+    .section-banner p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
+
+    .sub-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 28px 0 16px;
+      flex-wrap: wrap;
+    }
+    .sub-heading h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Staff Grid */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 20px;
+    }
+    .staff-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.2s ease;
+    }
+    .staff-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+    .staff-card-top {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
+      height: 76px;
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-start;
+      padding: 12px;
+    }
+    .staff-card-top.police-top {
+      background: linear-gradient(135deg, #0f172a, #1e40af);
+    }
+    .staff-badge {
+      background: rgba(255,255,255,0.16);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .staff-avatar-wrap {
+      margin: -48px auto 12px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      background: var(--slate-100);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .staff-avatar-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+    }
+    .staff-body {
+      padding: 0 20px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .staff-name { font-size: 17px; font-weight: 800; color: var(--navy-900); }
+    .staff-role { font-size: 13px; font-weight: 700; color: var(--orange-600); }
+    .staff-role.police-role { color: var(--blue-700); }
+    .staff-bio {
+      font-size: 13.5px;
+      color: var(--slate-700);
+      margin-top: 6px;
+      white-space: pre-line;
+      flex: 1;
+    }
+    .staff-phone {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+      text-decoration: none;
+    }
+    .staff-phone:hover { background: var(--slate-100); }
+    .staff-actions {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* Two Column Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--slate-200);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .card-header h2 {
+      font-size: 17.5px;
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .info-item {
+      padding: 12px 14px;
+      background: var(--slate-50);
+      border-radius: 12px;
+      border-left: 3px solid var(--orange-500);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .info-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--navy-900);
+    }
+    .form-control {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: var(--slate-50);
+      transition: 0.15s;
+    }
+    .form-control:focus {
+      outline: none;
+      background: #fff;
+      border-color: var(--navy-700);
+      box-shadow: 0 0 0 3px rgba(26, 71, 122, 0.1);
+    }
+    textarea.form-control { min-height: 105px; resize: vertical; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 19, 36, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 18px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      animation: modalPop 0.18s ease;
+    }
+    .modal.modal-sm { max-width: 430px; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .modal-header h3 { font-size: 17px; color: var(--navy-900); }
+    .modal-close {
+      background: var(--slate-100);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 20px;
+      color: var(--slate-700);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close:hover { background: var(--slate-200); }
+
+    .img-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      margin-top: 10px;
+      display: none;
+      object-fit: cover;
+    }
+
+    .pin-input {
+      text-align: center;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 10px;
+      padding: 14px;
+    }
+    .pin-error {
+      color: var(--red-600);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 8px;
+      display: none;
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .toast {
+      background: var(--navy-900);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid var(--orange-500);
+      animation: slideIn 0.2s ease;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(24px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .rep-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .rep-status.pending { background: var(--amber-50); color: var(--amber-600); }
+    .rep-status.done { background: var(--emerald-50); color: var(--emerald-600); }
+    .rep-status.alert { background: var(--red-50); color: var(--red-600); }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 44px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px dashed var(--slate-300);
+      color: var(--slate-500);
+    }
+
+    footer {
+      background: var(--navy-950);
+      color: var(--slate-400);
+      margin-top: 48px;
+      padding: 26px 24px;
+      font-size: 13px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 640px) {
+      .brand-title h1 { font-size: 16px; }
+      .posts-grid, .staff-grid, .soums-grid { grid-template-columns: 1fr; }
+      .header-inner, .nav-inner, main { padding-left: 16px; padding-right: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ЯАРАЛТАЙ СЭРЭМЖЛҮҮЛЭГ -->
+  <div class="alert-bar">
+    <span class="alert-badge"><span class="live-dot"></span> Шуурхай сэрэмжлүүлэг</span>
+    <span id="topAlertText"></span>
+    <button class="btn btn-glass btn-xs admin-only" onclick="openEditAlertModal()">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      Засах
+    </button>
+  </div>
+
+  <!-- ТОЛГОЙ ХЭСЭГ -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e4d8c"/>
+              <stop offset="55%" stop-color="#0a2342"/>
+              <stop offset="100%" stop-color="#051120"/>
+            </linearGradient>
+            <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#ea580c"/>
+            </linearGradient>
+            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#f97316"/>
+              <stop offset="100%" stop-color="#dc2626"/>
+            </linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,0.05)" stroke="url(#crestGold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path d="M60 10 L102 24 V56 C102 82 82 100 60 110 C38 100 18 82 18 56 V24 Z" fill="url(#crestBg)" stroke="url(#crestGold)" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M60 16 L96 28 V55 C96 77 79 93 60 102 C41 93 24 77 24 55 V28 Z" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+          <polygon points="60,20 62.6,26.2 69.2,26.8 64.2,31.2 65.7,37.8 60,34.3 54.3,37.8 55.8,31.2 50.8,26.8 57.4,26.2" fill="url(#crestGold)"/>
+          <path d="M27 73 L45 49 L56 61 L67 45 L93 73 Z" fill="rgba(255,255,255,0.13)"/>
+          <polygon points="60,39 80,74 40,74" fill="rgba(249,115,22,0.14)" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M60 47 C64 54 67.5 58.5 65 65 C63.5 68 61.5 70 60 70 C58.5 70 56.5 68 55 65 C52.5 58.5 56 54 60 47 Z" fill="url(#flameGrad)"/>
+          <path d="M33 79 Q46.5 74 60 79 T87 79" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+          <text x="60" y="93" text-anchor="middle" fill="#fde047" font-size="8.2" font-weight="800" letter-spacing="1.3">БҮРЭГХАНГАЙ</text>
+        </svg>
+
+        <div class="brand-title">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <h1 id="siteTitleDisplay"></h1>
+            <button class="btn btn-glass btn-xs admin-only" onclick="openEditHeaderModal()">Засах</button>
+          </div>
+          <p id="siteSubtitleDisplay"></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="hotline-pill">
+          <svg class="ico" style="color:#fde047;" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Шуурхай:</span>
+          <strong id="headerHotlineDisplay"></strong>
+        </div>
+
+        <button class="btn btn-primary" onclick="openPostModal()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+          Шинэ пост оруулах
+        </button>
+
+        <button id="adminLoginBtn" class="btn btn-glass" onclick="openPinModal()">
+          <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Админ эрх (Засах)
+        </button>
+
+        <span class="admin-status-badge admin-only">
+          <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          Засах эрх нээлттэй
+        </span>
+        <button class="btn btn-glass admin-only" onclick="lockAdmin()">
+          <svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
+          Түгжих
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ЦЭС -->
+  <nav>
+    <div class="nav-inner">
+      <div class="nav-tabs">
+        <button class="nav-tab active" onclick="switchTab('news', this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>
+          Мэдээ, Сэрэмжлүүлэг
+        </button>
+        <button class="nav-tab" onclick="switchTab('soums', this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Сумдын Онцгой байдал
+        </button>
+        <button class="nav-tab" onclick="switchTab('staff', this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          ОБА Албан хаагчид
+        </button>
+        <button class="nav-tab police-tab" onclick="switchTab('police', this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          Цагдаагийн тасаг
+        </button>
+        <button class="nav-tab" onclick="switchTab('sumInfo', this)">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          Сумын мэдээлэл
+        </button>
+        <button class="nav-tab" onclick="switchTab('report', this)">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Дуудлага өгөх
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- TAB 1: МЭДЭЭ, ПОСТУУД -->
+    <section id="tab-news" class="tab-panel active">
+      <div class="emergency-grid" id="emergencyGrid"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" placeholder="Мэдээ, сэрэмжлүүлгээс хайх..." oninput="renderPosts()" />
+          </div>
+          <button class="btn btn-navy" onclick="openPostModal()">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Пост нэмэх
+          </button>
+        </div>
+        <div class="filter-pills" id="filterPills"></div>
+      </div>
+
+      <div class="posts-grid" id="postsGrid"></div>
+    </section>
+
+    <!-- TAB 2: БУЛГАН АЙМГИЙН БҮХ СУМДЫН ОНЦГОЙ БАЙДЛЫН УТАС -->
+    <section id="tab-soums" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>Булган аймгийн бүх сумдын Онцгой байдлын алба — Шууд залгах</h2>
+          <p>Булган аймгийн Онцгой байдлын газар (Булган сум: 7034-101, 7034-105) болон 16 сум, Хялганат тосгоны шуурхай утас</p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <a href="tel:7034101" class="btn btn-primary">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            Аймгийн ОБГ: 7034-101
+          </a>
+          <button class="btn btn-glass admin-only" onclick="openSoumModal()">
+            + Сум / Нэгж нэмэх
+          </button>
+        </div>
+      </div>
+
+      <!-- Аймгийн хэмжээний гол шуурхай дугаарууд -->
+      <div class="emergency-grid" id="aimagCentralGrid"></div>
+
+      <!-- Хайлт ба шүүлт -->
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="soumSearchInput" placeholder="Сумын нэр эсвэл ангийн нэрээр хайх (жишээ: Булган, Бүрэгхангай, Хутаг-Өндөр)..." oninput="renderSoums()" />
+          </div>
+          <div class="filter-pills" id="soumFilterPills">
+            <button class="pill active" onclick="setSoumFilter('all', this)">Бүх 16 сум + Тосгон</button>
+            <button class="pill" onclick="setSoumFilter('unit', this)">Гал унтраах / Аврах ангитай</button>
+            <button class="pill" onclick="setSoumFilter('commission', this)">Сумын Онцгой комисс</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="soums-grid" id="soumsGrid"></div>
+    </section>
+
+    <!-- TAB 3: ОНЦГОЙ БАЙДЛЫН АЛБАН ХААГЧИД -->
+    <section id="tab-staff" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2 id="staffSectionTitle"></h2>
+          <p id="staffSectionDesc"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-glass btn-sm admin-only" onclick="openEditStaffBannerModal('ob')">Гарчиг засах</button>
+          <button class="btn btn-primary admin-only" onclick="openStaffModal('ob')">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+            Албан хаагч нэмэх
+          </button>
+        </div>
+      </div>
+
+      <div class="staff-grid" id="staffGrid"></div>
+    </section>
+
+    <!-- TAB 4: ЦАГДААГИЙН ТАСАГ -->
+    <section id="tab-police" class="tab-panel">
+      <div class="section-banner police-banner">
+        <div>
+          <h2 id="policeTitleDisplay"></h2>
+          <p id="policeSubtitleDisplay"></p>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-glass btn-sm admin-only" onclick="openEditStaffBannerModal('police')">Гарчиг засах</button>
+          <button class="btn btn-primary" onclick="openCaseModal()">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Хэрэг / Зөрчил нэмэх
+          </button>
+        </div>
+      </div>
+
+      <div class="emergency-grid" id="policeContactGrid"></div>
+
+      <div class="sub-heading">
+        <h3>
+          <svg class="ico" style="color:var(--blue-600);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+          Хэрэг, зөрчлийн бүртгэл ба ангилал
+        </h3>
+        <button class="btn btn-blue btn-sm" onclick="openCaseModal()">+ Шинэ хэрэг, мэдээлэл нэмэх</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-top">
+          <div class="search-box">
+            <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="caseSearchInput" placeholder="Хэрэг, зөрчил, байршил эсвэл төлөвөөр хайх..." oninput="renderCases()" />
+          </div>
+          <select id="caseStatusFilter" class="form-control" style="width:auto; min-width:170px;" onchange="renderCases()">
+            <option value="all">Бүх төлөв</option>
+            <option value="investigating">Шалгагдаж буй</option>
+            <option value="resolved">Шийдвэрлэсэн</option>
+            <option value="alert">Сэрэмжлүүлэг</option>
+          </select>
+        </div>
+        <div class="filter-pills" id="caseFilterPills"></div>
+      </div>
+
+      <div class="posts-grid" id="casesGrid"></div>
+
+      <div class="sub-heading" style="margin-top:36px;">
+        <h3>
+          <svg class="ico" style="color:var(--blue-600);" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Цагдаагийн тасгийн албан хаагчид
+        </h3>
+        <button class="btn btn-blue btn-sm admin-only" onclick="openStaffModal('police')">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
+          Цагдаагийн албан хаагч нэмэх
+        </button>
+      </div>
+
+      <div class="staff-grid" id="policeStaffGrid"></div>
+    </section>
+
+    <!-- TAB 5: СУМЫН МЭДЭЭЛЭЛ БА БЭЛЭН БАЙДАЛ -->
+    <section id="tab-sumInfo" class="tab-panel">
+      <div class="two-col" id="sumInfoContainer"></div>
+    </section>
+
+    <!-- TAB 6: ИРГЭДИЙН ДУУДЛАГА -->
+    <section id="tab-report" class="tab-panel">
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <h2>
+              <svg class="ico" style="color:var(--orange-500);" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Шуурхай дуудлага / Мэдээлэл илгээх
+            </h2>
+          </div>
+          <p style="font-size:13.5px; color:var(--slate-500); margin-bottom:16px;">
+            Яаралтай үед эхлээд <strong>101, 102, 105</strong> эсвэл <strong>7034-101</strong> дугаарт залгана уу. Доорх маягтаар мэдээлэл илгээхэд бүртгэгдэнэ.
+          </p>
+          <form onsubmit="submitCitizenReport(event)">
+            <div class="form-group">
+              <label>Мэдээлэл өгөгчийн нэр *</label>
+              <input type="text" id="repName" class="form-control" required placeholder="Жишээ: Б.Дорж" />
+            </div>
+            <div class="form-group">
+              <label>Холбоо барих утас *</label>
+              <input type="text" id="repPhone" class="form-control" required placeholder="Жишээ: 9911XXXX" />
+            </div>
+            <div class="form-group">
+              <label>Сум / Баг / Байршил *</label>
+              <input type="text" id="repLocation" class="form-control" required placeholder="Жишээ: Бүрэгхангай, Бумбат баг" />
+            </div>
+            <div class="form-group">
+              <label>Асуудал / Нөхцөл байдал *</label>
+              <textarea id="repMessage" class="form-control" required placeholder="Юу болсон, ямар тусламж хэрэгтэй байгааг бичнэ үү..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Мэдээлэл илгээх</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2>
+              <svg class="ico" style="color:var(--navy-700);" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg>
+              Бүртгэгдсэн мэдээллүүд
+            </h2>
+          </div>
+          <div id="reportsList" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PIN КОД ОРУУЛАХ МОДАЛ (1205) -->
+  <div class="modal-backdrop" id="pinModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3>Админ эрхээр нэвтрэх</h3>
+        <button class="modal-close" onclick="closeModal('pinModal')">&times;</button>
+      </div>
+      <form onsubmit="verifyPin(event)">
+        <p style="font-size:13.5px; color:var(--slate-500); margin-bottom:14px;">
+          Мэдээлэл засах, устгах, албан хаагч нэмэх, сумдын утасны дугаар өөрчлөхийн тулд 4 оронтой нууц кодыг оруулна уу.
+        </p>
+        <div class="form-group">
+          <input type="password" id="pinInput" class="form-control pin-input" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off" required />
+          <div id="pinError" class="pin-error">Нууц код буруу байна. Дахин оролдоно уу!</div>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('pinModal')">Болих</button>
+          <button type="submit" class="btn btn-primary">Нэвтрэх</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ПОСТ ОРУУЛАХ / ЗАСАХ МОДАЛ -->
+  <div class="modal-backdrop" id="postModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="postModalTitle">Шинэ мэдээ / Пост оруулах</h3>
+        <button class="modal-close" onclick="closeModal('postModal')">&times;</button>
+      </div>
+      <form onsubmit="savePost(event)">
+        <input type="hidden" id="editPostId" />
+        <div class="form-group">
+          <label>Гарчиг *</label>
+          <input type="text" id="postTitleInput" class="form-control" required placeholder="Мэдээний гарчиг..." />
+        </div>
+        <div class="form-group">
+          <label>Ангилал *</label>
+          <select id="postCategoryInput" class="form-control">
+            <option value="urgent">Шуурхай сэрэмжлүүлэг</option>
+            <option value="weather">Цаг агаарын анхааруулга</option>
+            <option value="disaster">Гал түймэр / Үерийн аюул</option>
+            <option value="winter">Өвөлжилт / Хаваржилт</option>
+            <option value="info">Сургалт / Мэдээлэл</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Нийтэлсэн хүн / Байгууллага *</label>
+          <input type="text" id="postAuthorInput" class="form-control" required placeholder="Жишээ: Иргэн Б.Бат эсвэл Онцгой комисс" />
+        </div>
+        <div class="form-group">
+          <label>Дэлгэрэнгүй мэдээлэл *</label>
+          <textarea id="postContentInput" class="form-control" required placeholder="Мэдээллийн дэлгэрэнгүй агуулгыг энд бичнэ үү..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Зураг хавсаргах (заавал биш)</label>
+          <input type="file" id="postImageInput" class="form-control" accept="image/*" onchange="handleImageUpload(event, 'post')" />
+          <img id="postImagePreview" class="img-preview" alt="Урьдчилж харах" />
+          <button type="button" id="removePostImgBtn" class="btn btn-outline btn-sm" style="display:none; margin-top:8px;" onclick="removeUploadedImage('post')">Зураг устгах</button>
+        </div>
+        <div class="form-group admin-only" style="align-items:center; gap:8px; width:100%;">
+          <input type="checkbox" id="postPinnedInput" style="width:18px; height:18px;" />
+          <label for="postPinnedInput" style="margin:0; cursor:pointer;">Дээд хэсэгт онцолж бэхлэх (Зөвхөн админ)</label>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('postModal')">Болих</button>
+          <button type="submit" class="btn btn-primary">Хадгалж нийтлэх</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ХЭРЭГ / ЗӨРЧИЛ НЭМЭХ / ЗАСАХ МОДАЛ -->
+  <div class="modal-backdrop" id="caseModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="caseModalTitle">Хэрэг, зөрчил / Сэрэмжлүүлэг нэмэх</h3>
+        <button class="modal-close" onclick="closeModal('caseModal')">&times;</button>
+      </div>
+      <form onsubmit="saveCase(event)">
+        <input type="hidden" id="editCaseId" />
+        <div class="form-group">
+          <label>Хэргийн гарчиг / Товч утга *</label>
+          <input type="text" id="caseTitleInput" class="form-control" required placeholder="Жишээ: Малын хулгайгаас сэргийлэх сэрэмжлүүлэг" />
+        </div>
+        <div class="form-group">
+          <label>Хэргийн ангилал *</label>
+          <select id="caseCategoryInput" class="form-control">
+            <option value="livestock">Мал хулгайлах гэмт хэрэг</option>
+            <option value="theft">Хулгай / Эд хөрөнгийн зөрчил</option>
+            <option value="traffic">Зам тээврийн осол, зөрчил</option>
+            <option value="domestic">Гэр бүлийн хүчирхийлэл / Зөрчил</option>
+            <option value="cyber">Залилан / Цахим гэмт хэрэг</option>
+            <option value="order">Хэв журам / Бусад</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Байршил / Баг *</label>
+          <input type="text" id="caseLocationInput" class="form-control" required placeholder="Жишээ: Бүрэгхангай сум, 2-р баг" />
+        </div>
+        <div class="form-group">
+          <label>Нийтэлсэн / Мэдээлэгч *</label>
+          <input type="text" id="caseAuthorInput" class="form-control" required placeholder="Жишээ: Цагдаагийн хэсэг эсвэл Иргэн" />
+        </div>
+        <div class="form-group admin-only" style="width:100%; flex-direction:column; align-items:stretch;">
+          <label>Хэргийн төлөв (Зөвхөн админ)</label>
+          <select id="caseStatusInput" class="form-control">
+            <option value="investigating">Шалгагдаж буй</option>
+            <option value="resolved">Шийдвэрлэсэн</option>
+            <option value="alert">Сэрэмжлүүлэг</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Дэлгэрэнгүй мэдээлэл *</label>
+          <textarea id="caseDescInput" class="form-control" required placeholder="Хэрэг зөрчлийн дэлгэрэнгүй болон иргэдэд өгөх анхааруулга..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('caseModal')">Болих</button>
+          <button type="submit" class="btn btn-blue">Хадгалж бүртгэх</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- АЛБАН ХААГЧ НЭМЭХ / ЗАСАХ МОДАЛ -->
+  <div class="modal-backdrop" id="staffModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="staffModalTitle">Албан хаагч нэмэх</h3>
+        <button class="modal-close" onclick="closeModal('staffModal')">&times;</button>
+      </div>
+      <form onsubmit="saveStaff(event)">
+        <input type="hidden" id="editStaffId" />
+        <input type="hidden" id="editStaffGroup" />
+        <div class="form-group">
+          <label>Овог, Нэр *</label>
+          <input type="text" id="staffNameInput" class="form-control" required placeholder="Жишээ: Д.Бат-Эрдэнэ" />
+        </div>
+        <div class="form-group">
+          <label>Цол, Албан тушаал *</label>
+          <input type="text" id="staffRoleInput" class="form-control" required placeholder="Жишээ: Ахлах дэслэгч • Хэсгийн төлөөлөгч" />
+        </div>
+        <div class="form-group">
+          <label>Хэлтэс / Бэлэн байдлын шошго</label>
+          <input type="text" id="staffBadgeInput" class="form-control" placeholder="Жишээ: Шуурхай алба / Эргүүл" />
+        </div>
+        <div class="form-group">
+          <label>Холбоо барих утас *</label>
+          <input type="text" id="staffPhoneInput" class="form-control" required placeholder="Жишээ: 9911-XXXX" />
+        </div>
+        <div class="form-group">
+          <label>Танилцуулга / Хариуцсан чиг үүрэг *</label>
+          <textarea id="staffBioInput" class="form-control" required placeholder="Хариуцсан ажил, иргэдэд үзүүлэх тусламж..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Албан хаагчийн зураг (заавал биш)</label>
+          <input type="file" id="staffImageInput" class="form-control" accept="image/*" onchange="handleImageUpload(event, 'staff')" />
+          <img id="staffImagePreview" class="img-preview" alt="Урьдчилж харах" />
+          <button type="button" id="removeStaffImgBtn" class="btn btn-outline btn-sm" style="display:none; margin-top:8px;" onclick="removeUploadedImage('staff')">Зураг устгах</button>
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('staffModal')">Болих</button>
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- СУМЫН ОНЦГОЙ БАЙДЛЫН ДУГААР НЭМЭХ / ЗАСАХ МОДАЛ (1205) -->
+  <div class="modal-backdrop" id="soumModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="soumModalTitle">Сумын утас, мэдээлэл засах</h3>
+        <button class="modal-close" onclick="closeModal('soumModal')">&times;</button>
+      </div>
+      <form onsubmit="saveSoum(event)">
+        <input type="hidden" id="editSoumId" />
+        <div class="form-group">
+          <label>Сумын нэр *</label>
+          <input type="text" id="soumNameInput" class="form-control" required placeholder="Жишээ: Бүрэгхангай сум" />
+        </div>
+        <div class="form-group">
+          <label>Анги / Комиссын нэр *</label>
+          <input type="text" id="soumUnitInput" class="form-control" required placeholder="Жишээ: Сумын Онцгой комисс" />
+        </div>
+        <div class="form-group">
+          <label>Төрөл</label>
+          <select id="soumTypeInput" class="form-control">
+            <option value="commission">Сумын Онцгой комисс / ЗДТГ</option>
+            <option value="unit">Гал унтраах, аврах анги / салбар</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Үндсэн утасны дугаар (Шууд залгах) *</label>
+          <input type="text" id="soumPhone1Input" class="form-control" required placeholder="Жишээ: 7034-101 эсвэл 8094-6737" />
+        </div>
+        <div class="form-group">
+          <label>Нэмэлт утас / ЗДТГ</label>
+          <input type="text" id="soumPhone2Input" class="form-control" placeholder="Жишээ: 7034-105 эсвэл 9902-0682" />
+        </div>
+        <div class="form-group">
+          <label>Хаяг / Тэмдэглэл</label>
+          <input type="text" id="soumNoteInput" class="form-control" placeholder="Жишээ: Сумын төв, 24 цаг" />
+        </div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('soumModal')">Болих</button>
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ДЭЛГЭРЭНГҮЙ УНШИХ МОДАЛ -->
+  <div class="modal-backdrop" id="viewModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span id="viewCatBadge" class="cat-tag"></span>
+        <button class="modal-close" onclick="closeModal('viewModal')">&times;</button>
+      </div>
+      <img id="viewImg" style="width:100%; max-height:320px; object-fit:cover; border-radius:12px; margin-bottom:16px; display:none;" />
+      <h2 id="viewTitle" style="color:var(--navy-900); margin-bottom:8px; font-size:20px;"></h2>
+      <p id="viewMeta" style="font-size:12.5px; color:var(--slate-500); margin-bottom:16px;"></p>
+      <div id="viewContent" style="white-space:pre-line; font-size:15px; color:var(--slate-700);"></div>
+    </div>
+  </div>
+
+  <!-- ЕРӨНХИЙ ЗАСВАРЫН МОДАЛ -->
+  <div class="modal-backdrop" id="genericEditModal">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="genericModalTitle">Мэдээлэл засах</h3>
+        <button class="modal-close" onclick="closeModal('genericEditModal')">&times;</button>
+      </div>
+      <form id="genericEditForm"></form>
+    </div>
+  </div>
+
+  <!-- МЭДЭГДЭЛ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- ХӨЛ ХЭСЭГ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">© <span id="yearNow"></span> <span id="footerOrgName"></span></strong>
+        <p style="margin-top:4px;">Булган аймаг • Бүрэгхангай сум болон бүх сумдын Онцгой байдал, Цагдаагийн нэгдсэн цахим хуудас</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;" class="admin-only">
+        <button class="btn btn-glass btn-sm" onclick="exportData()">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Нөөцлөх (Backup)
+        </button>
+        <label class="btn btn-glass btn-sm" style="cursor:pointer;">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+          Сэргээх (Import)
+          <input type="file" accept=".json" style="display:none;" onchange="importData(event)" />
+        </label>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const ADMIN_CODE = '1205';
+    const STORAGE_KEY = 'buregkhangai_ob_portal_v5';
+
+    const ICONS = {
+      urgent:   `<svg class="ico" viewBox="0 0 24 24"><path d="M7 18v-6a5 5 0 1 1 10 0v6"/><path d="M5 21a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2Z"/><path d="M12 2v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 6.34 1.41-1.41"/></svg>`,
+      weather:  `<svg class="ico" viewBox="0 0 24 24"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>`,
+      disaster: `<svg class="ico" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+      winter:   `<svg class="ico" viewBox="0 0 24 24"><line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>`,
+      info:     `<svg class="ico" viewBox="0 0 24 24"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`,
+      pin:      `<svg class="ico" style="width:13px;height:13px;" viewBox="0 0 24 24"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>`,
+      edit:     `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      trash:    `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>`,
+      eye:      `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      plus:     `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
+      phone:    `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+      mappin:   `<svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      officer:  `<svg class="ico" style="width:42px;height:42px;color:#1a477a;" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      fire:     `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+      police:   `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      med:      `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 7v6"/><path d="M9 10h6"/></svg>`,
+      sum:      `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>`,
+      car:      `<svg class="ico" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>`,
+      shieldX:  `<svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m14.5 9-5 5"/><path d="m9.5 9 5 5"/></svg>`,
+      lock:     `<svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      globe:    `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+      tag:      `<svg class="ico" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>`
+    };
+
+    const CATEGORIES = {
+      urgent:   { label: 'Шуурхай сэрэмжлүүлэг', cls: 'cat-urgent', icon: ICONS.urgent },
+      weather:  { label: 'Цаг агаар', cls: 'cat-weather', icon: ICONS.weather },
+      disaster: { label: 'Түймэр / Үер', cls: 'cat-disaster', icon: ICONS.disaster },
+      winter:   { label: 'Өвөлжилт / Хаваржилт', cls: 'cat-winter', icon: ICONS.winter },
+      info:     { label: 'Сургалт / Мэдээ', cls: 'cat-info', icon: ICONS.info }
+    };
+
+    const CASE_CATEGORIES = {
+      livestock: { label: 'Мал хулгай', cls: 'cat-disaster', icon: ICONS.tag },
+      theft:     { label: 'Хулгай / Эд хөрөнгө', cls: 'cat-urgent', icon: ICONS.lock },
+      traffic:   { label: 'Зам тээвэр', cls: 'cat-weather', icon: ICONS.car },
+      domestic:  { label: 'Гэр бүл / Зөрчил', cls: 'cat-purple', icon: ICONS.shieldX },
+      cyber:     { label: 'Залилан / Цахим', cls: 'cat-winter', icon: ICONS.globe },
+      order:     { label: 'Хэв журам / Бусад', cls: 'cat-info', icon: ICONS.police }
+    };
+
+    const CASE_STATUS = {
+      investigating: { label: 'Шалгагдаж буй', cls: 'pending' },
+      resolved:      { label: 'Шийдвэрлэсэн', cls: 'done' },
+      alert:         { label: 'Сэрэмжлүүлэг', cls: 'alert' }
+    };
+
+    const DEFAULT_STATE = {
+      siteTitle: 'БҮРЭГХАНГАЙ СУМЫН ОНЦГОЙ БАЙДАЛ & ЦАГДААГИЙН АЛБА',
+      siteSubtitle: 'Булган аймаг • Сумын Онцгой комисс болон Цагдаагийн тасгийн нэгдсэн цахим хуудас',
+      headerHotline: '7034-101 / 105',
+      topAlert: 'Анхаар: Хүчтэй салхи, цасан шуурга болон малын хулгай, зам тээврийн ослоос урьдчилан сэргийлж сонор сэрэмжтэй байна уу!',
+      staffSectionTitle: 'Онцгой байдлын албан хаагчид & Бүрэлдэхүүн',
+      staffSectionDesc: 'Бүрэгхангай сумын гамшгаас хамгаалах, авран туслах бүрэлдэхүүний танилцуулга',
+      policeTitle: 'Бүрэгхангай сумын Цагдаагийн тасаг (Хэсэг)',
+      policeSubtitle: 'Гэмт хэрэг, зөрчлөөс урьдчилан сэргийлэх, хэв журам хамгаалах тасгийн мэдээлэл ба хэргийн бүртгэл',
+      emergencyCards: [
+        { id: 'c1', label: 'Булган аймгийн ОБГ (Гал, Аврах)', number: '7034-101', type: 'fire' },
+        { id: 'c2', label: 'Булган аймгийн Цагдаагийн газар', number: '7034-102', type: 'police' },
+        { id: 'c3', label: 'Түргэн тусламж / Эрүүл мэнд', number: '103', type: 'med' },
+        { id: 'c4', label: 'Бүрэгхангай Онцгой комисс', number: '8094-6737', type: 'sum' }
+      ],
+      aimagCentralCards: [
+        { id: 'ac1', label: 'Булган аймаг, Булган сум ОБГ', number: '7034-101', type: 'fire' },
+        { id: 'ac2', label: 'Аймгийн Гамшиг, аврах шуурхай', number: '7034-105', type: 'fire' },
+        { id: 'ac3', label: 'Аймгийн ЗДТГ хариуцлагатай жижүүр', number: '7034-2289', type: 'sum' },
+        { id: 'ac4', label: 'Эрчим хүч (24 цагийн жижүүр)', number: '7034-2919', type: 'med' }
+      ],
+      aimagSoums: [
+        { id: 'sm_bulgan', name: 'Булган сум (Аймгийн төв)', unit: 'Булган аймгийн ОБГ • Гал унтраах 20-р анги', type: 'unit', phone1: '7034-101', phone2: '7034-105', note: '5-р баг, Ханддоржийн гудамж 125-1', highlight: true },
+        { id: 'sm_bureg', name: 'Бүрэгхангай сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '8094-6737', phone2: '9902-0682', note: 'Сумын төв, Онцгой комисс', highlight: true },
+        { id: 'sm_khangal', name: 'Хангал сум', unit: 'Шуурхай штаб • Хялганат 55-р анги', type: 'unit', phone1: '9959-1924', phone2: '7034-101', note: 'Шуурхай штаб 24 цаг', highlight: false },
+        { id: 'sm_khyalganat', name: 'Хялганат тосгон', unit: 'Гал унтраах, аврах 55-р анги', type: 'unit', phone1: '7034-101', phone2: '9959-1924', note: 'Хангал сум, Хялганат тосгон', highlight: false },
+        { id: 'sm_selenge', name: 'Сэлэнгэ сум', unit: 'Гал унтраах, аврах 50-р анги • ЗДТГ', type: 'unit', phone1: '8977-7101', phone2: '7034-6888', note: 'Ой хээрийн түймэр, аврах анги', highlight: false },
+        { id: 'sm_khutag', name: 'Хутаг-Өндөр сум', unit: 'Эрэн хайх, аврах салбар • ЗДТГ', type: 'unit', phone1: '8999-8508', phone2: '9935-7101', note: 'Эрэн хайх, аврах салбар', highlight: false },
+        { id: 'sm_dash', name: 'Дашинчилэн сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-6601', phone2: '7034-6615', note: 'ЗДТГ ба Онцгой комисс', highlight: false },
+        { id: 'sm_bayanagt', name: 'Баян-Агт сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_bayannuur', name: 'Баяннуур сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_bugat', name: 'Бугат сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_gurvan', name: 'Гурванбулаг сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_mogod', name: 'Могод сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_orkhon', name: 'Орхон сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_rashaant', name: 'Рашаант сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_saikhan', name: 'Сайхан сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_teshig', name: 'Тэшиг сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false },
+        { id: 'sm_khishig', name: 'Хишиг-Өндөр сум', unit: 'Сумын Онцгой комисс / ЗДТГ', type: 'commission', phone1: '7034-101', phone2: '101 / 105', note: 'Орон нутгийн дугаарыг 1205-аар засна уу', highlight: false }
+      ],
+      policeContacts: [
+        { id: 'pc1', label: 'Булган аймгийн Цагдаагийн газар', number: '7034-102', type: 'police' },
+        { id: 'pc2', label: 'Цагдаагийн жижүүрийн гар утас', number: '9433-3102', type: 'police' },
+        { id: 'pc3', label: 'Нэмэлт шуурхай дуудлага', number: '8933-3102', type: 'sum' },
+        { id: 'pc4', label: 'Шуурхай дуудлагын тусгай дугаар', number: '102', type: 'med' }
+      ],
+      staff: [
+        {
+          id: 'st1',
+          name: 'Э.Эрдэнэбулган',
+          role: 'Бүрэгхангай сумын Засаг дарга • Онцгой комиссын дарга',
+          badge: 'Удирдлага',
+          phone: '9902-0682',
+          bio: 'Сумын хэмжээнд гамшгаас хамгаалах бэлэн байдал, Онцгой комиссын шуурхай ажиллагааг ерөнхийлөн удирдана.',
+          image: ''
+        },
+        {
+          id: 'st2',
+          name: 'Б.Тулга (Жишээ)',
+          role: 'Онцгой байдлын байцаагч / Гамшгаас хамгаалах ажилтан',
+          badge: 'Шуурхай алба',
+          phone: '8094-6737',
+          bio: 'Гал түймэр, үер, цас зудын эрсдэлийг үнэлэх, урьдчилан сэргийлэх сургалт болон аврах ажиллагааг зохион байгуулна.',
+          image: ''
+        }
+      ],
+      policeStaff: [
+        {
+          id: 'pst1',
+          name: 'Г.Энхтайван (Жишээ)',
+          role: 'Цагдаагийн хошууч • Хэсгийн төлөөлөгч',
+          badge: 'Хэсгийн төлөөлөгч',
+          phone: '9433-3102',
+          bio: 'Бүрэгхангай сумын нутаг дэвсгэрт гэмт хэрэгтэй тэмцэх, эрүүгийн хэв журам сахиулах, иргэдийн өргөдөл гомдлыг шалгаж шийдвэрлэнэ.',
+          image: ''
+        },
+        {
+          id: 'pst2',
+          name: 'Э.Мөнхбат (Жишээ)',
+          role: 'Цагдаагийн ахлах ахлагч • Хэсгийн цагдаа',
+          badge: 'Эргүүл & Зам тээвэр',
+          phone: '8933-3102',
+          bio: 'Замын хөдөлгөөний аюулгүй байдал, малын хулгайгаас урьдчилан сэргийлэх хяналт, эргүүлийн үүргийг гүйцэтгэнэ.',
+          image: ''
+        }
+      ],
+      policeCases: [
+        {
+          id: 'case1',
+          title: 'Мал сүргээ эзэнгүй бэлчээрт орхихгүй байх сэрэмжлүүлэг',
+          category: 'livestock',
+          location: 'Бүрэгхангай сумын нийт багууд',
+          author: 'Цагдаагийн хэсэг',
+          status: 'alert',
+          desc: 'Намар, өвлийн улиралд мал хулгайлах гэмт хэргээс урьдчилан сэргийлж, малчид бог болон бод малаа шөнийн цагаар хашаа хороонд хонуулах, сэжигтэй тээврийн хэрэгсэл анзаарагдвал 102 эсвэл 7034-102 дугаарт шуурхай мэдээлнэ үү.',
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'case2',
+          title: 'Хальтиргаа гулгаатай замд хурд хэтрүүлэхгүй зорчих анхааруулга',
+          category: 'traffic',
+          location: 'Аймгийн болон сумын чиглэлийн авто зам',
+          author: 'Замын цагдаагийн хяналт',
+          status: 'investigating',
+          desc: 'Цас орж зам хальтиргаатай байгаа тул өвлийн дугуйтай зорчих, бүрэн бус тээврийн хэрэгслээр хөдөлгөөнд оролцохгүй байх, согтуугаар тээврийн хэрэгсэл жолоодохгүй байхыг анхааруулж байна.',
+          createdAt: new Date(Date.now() - 86400000).toISOString()
+        },
+        {
+          id: 'case3',
+          title: 'Цахим залилангаас сэрэмжлэх зөвлөмж',
+          category: 'cyber',
+          location: 'Бүрэгхангай сум',
+          author: 'Хэсгийн төлөөлөгч',
+          status: 'resolved',
+          desc: 'Танихгүй хүн рүү банкны нууц код, нэг удаагийн баталгаажуулах код дамжуулахгүй байхыг анхааруулж байна. Сэжигтэй дансны мэдээллийг цагдаагийн байгууллагад шалгуулна уу.',
+          createdAt: new Date(Date.now() - 172800000).toISOString()
+        }
+      ],
+      sumSections: [
+        {
+          id: 'sec_geo',
+          title: 'Бүрэгхангай сумын газарзүй, онцлог',
+          items: [
+            { id: 'i1', label: 'Байршил', text: 'Булган аймгийн төвөөс зүүн урагш 86 км, Улаанбаатар хотоос 265 км зайд Дархан хайрханы өвөрт сумын төв нь оршдог.' },
+            { id: 'i2', label: 'Гол мөрөн', text: 'Орхон, Туул зэрэг томоохон гол мөрөн болон Шивэрт, Ангирт, Бичигт, Шувуут зэрэг 30 гаруй гол горхитой тул үер, усны аюулаас онцгой сэрэмжлэх шаардлагатай.' },
+            { id: 'i3', label: 'Ой, хээрийн бүс', text: 'Бүрэгийн нуруу, Дархан, Баянхангай, Их дулаан уулс болон бэлчээрийн өргөн нутагтай тул хуурайшилтын үед ой хээрийн түймрээс урьдчилан сэргийлнэ.' },
+            { id: 'i4', label: 'Хил залгаа нутаг', text: 'Аймгийн сумдаас гадна Орхон аймаг, Төв аймгийн Заамар сумтай хиллэдэг.' }
+          ]
+        },
+        {
+          id: 'sec_safe',
+          title: 'Иргэдэд өгөх аюулгүй байдлын зөвлөмж',
+          items: [
+            { id: 's1', label: 'Гал түймрээс сэргийлэх', text: 'Хавар, намрын хуурайшилтын үед цогтой үнс нурам ил задгай асгахгүй байх, хээр талд гал алдахгүй байх.' },
+            { id: 's2', label: 'Үер, уснаас сэргийлэх', text: 'Орхон, Туул голын усны түвшин нэмэгдсэн үед баталгаагүй гармаар гарахгүй, бага насны хүүхдийг хараа хяналтгүй орхихгүй байх.' },
+            { id: 's3', label: 'Цас, зуд, шуурганы үед', text: 'Цаг агаарын урьдчилсан мэдээг тогтмол сонсож, шуургатай үед холын замд гарахгүй байх, малаа ойр бэлчээрт хариулах.' },
+            { id: 's4', label: 'Өрхийн бэлэн байдал', text: 'Гэр орондоо гар чийдэн, анхны тусламжийн хайрцаг, нөөц цэнэглэгч, дулаан хувцас, шаардлагатай эмийн нөөцийг бүрдүүлэх.' }
+          ]
+        }
+      ],
+      posts: [
+        {
+          id: 'p1',
+          title: 'Хүчтэй салхи, цасан шуурганы урьдчилсан сэрэмжлүүлэг',
+          category: 'weather',
+          author: 'Бүрэгхангай сумын Онцгой комисс',
+          content: 'Булган аймгийн Бүрэгхангай сумын нутгаар салхины хурд секундэд 16-20 метр хүрч, цасан шуурга шуурах төлөвтэй байна.\n\nИргэд, малчид онцын шаардлагагүй бол холын замд гарахгүй байх, малаа ойр бэлчээрт хариулах, бага насны хүүхдийг хараа хяналттай байлгахыг анхааруулж байна. Дуудлага мэдээллийг 8094-6737 болон 7034-101 дугаараар өгнө үү.',
+          image: '',
+          pinned: true,
+          createdAt: new Date().toISOString()
+        },
+        {
+          id: 'p2',
+          title: 'Өвөлжилт, хаваржилтын бэлтгэл ажлыг шалгалаа',
+          category: 'winter',
+          author: 'Сумын ЗДТГ & Онцгой комисс',
+          content: 'Бүрэгхангай сумын өвөлжилтийн бэлэн байдлыг хангах хүрээнд багуудын өвс тэжээлийн нөөц, малчдын өвөлжөө бууц, туулах чадвар сайтай автотехникийн бэлэн байдалд үзлэг шалгалт хийж, заавар зөвлөгөө өглөө.',
+          image: '',
+          pinned: false,
+          createdAt: new Date(Date.now() - 86400000).toISOString()
+        }
+      ],
+      reports: []
+    };
+
+    let state = {};
+    let isAdmin = false;
+    let currentFilter = 'all';
+    let currentCaseFilter = 'all';
+    let currentSoumFilter = 'all';
+    let postImageData = '';
+    let staffImageData = '';
+
+    function init() {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+
+      const saved =
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem('buregkhangai_ob_portal_v4') ||
+        localStorage.getItem('buregkhangai_ob_portal_v3') ||
+        localStorage.getItem('buregkhangai_ob_portal_v2');
+
+      if (saved) {
+        try {
+          state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(saved) };
+          if (!Array.isArray(state.aimagSoums) || state.aimagSoums.length === 0) {
+            state.aimagSoums = structuredClone(DEFAULT_STATE.aimagSoums);
+          }
+          if (!Array.isArray(state.aimagCentralCards) || state.aimagCentralCards.length === 0) {
+            state.aimagCentralCards = structuredClone(DEFAULT_STATE.aimagCentralCards);
+          }
+        } catch (e) {
+          state = structuredClone(DEFAULT_STATE);
+        }
+      } else {
+        state = structuredClone(DEFAULT_STATE);
+      }
+      saveState();
+
+      if (sessionStorage.getItem('buregkhangai_admin') === '1') {
+        setAdminMode(true, false);
+      }
+
+      renderFilterPills();
+      renderAll();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (e) {
+        showToast('Санах ой дүүрсэн байна! Хуучин зурагтай постоос устгана уу.');
+        return false;
+      }
+    }
+
+    function renderAll() {
+      document.getElementById('topAlertText').textContent = state.topAlert;
+      document.getElementById('siteTitleDisplay').textContent = state.siteTitle;
+      document.getElementById('footerOrgName').textContent = state.siteTitle;
+      document.getElementById('siteSubtitleDisplay').textContent = state.siteSubtitle;
+      document.getElementById('headerHotlineDisplay').textContent = state.headerHotline;
+      document.getElementById('staffSectionTitle').textContent = state.staffSectionTitle;
+      document.getElementById('staffSectionDesc').textContent = state.staffSectionDesc;
+      document.getElementById('policeTitleDisplay').textContent = state.policeTitle;
+      document.getElementById('policeSubtitleDisplay').textContent = state.policeSubtitle;
+
+      renderEmergencyCards();
+      renderAimagCentralCards();
+      renderSoums();
+      renderPoliceContacts();
+      renderPosts();
+      renderStaff('ob');
+      renderStaff('police');
+      renderCaseFilterPills();
+      renderCases();
+      renderSumSections();
+      renderReports();
+    }
+
+    // Админ эрх (1205)
+    function openPinModal() {
+      document.getElementById('pinInput').value = '';
+      document.getElementById('pinError').style.display = 'none';
+      document.getElementById('pinModal').classList.add('open');
+      setTimeout(() => document.getElementById('pinInput').focus(), 100);
+    }
+
+    function verifyPin(e) {
+      e.preventDefault();
+      if (document.getElementById('pinInput').value.trim() === ADMIN_CODE) {
+        closeModal('pinModal');
+        setAdminMode(true, true);
+      } else {
+        document.getElementById('pinError').style.display = 'block';
+        document.getElementById('pinInput').value = '';
+        document.getElementById('pinInput').focus();
+      }
+    }
+
+    function setAdminMode(active, notify = true) {
+      isAdmin = active;
+      document.body.classList.toggle('is-admin', active);
+      document.getElementById('adminLoginBtn').style.display = active ? 'none' : 'inline-flex';
+      if (active) {
+        sessionStorage.setItem('buregkhangai_admin', '1');
+        if (notify) showToast('Засварлах эрх нээгдлээ.');
+      } else {
+        sessionStorage.removeItem('buregkhangai_admin');
+        if (notify) showToast('Админ эрхийг түгжлээ.');
+      }
+    }
+
+    function lockAdmin() { setAdminMode(false, true); }
+
+    function requireAdmin() {
+      if (!isAdmin) { openPinModal(); return false; }
+      return true;
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Утасны дугаар цэвэрлэгч (tel: холбоос үүсгэх)
+    function cleanTel(phoneStr) {
+      return String(phoneStr).replace(/[^0-9+]/g, '');
+    }
+
+    // Картууд зурах (Нүүр, Аймгийн төв, Цагдаа)
+    function renderCardGrid(containerId, list, groupType) {
+      document.getElementById(containerId).innerHTML = list.map(c => {
+        const telVal = cleanTel(c.number.split('/')[0]);
+        return `
+        <div class="em-card">
+          <div class="em-card-left">
+            <span class="em-card-label">${escapeHTML(c.label)}</span>
+            <div class="em-card-num" style="font-size:${c.number.length > 14 ? '16px' : '21px'};">${escapeHTML(c.number)}</div>
+            <div style="display:flex; gap:6px; margin-top:6px; flex-wrap:wrap;">
+              ${telVal ? `<a href="tel:${telVal}" class="btn btn-outline btn-xs">${ICONS.phone} Залгах</a>` : ''}
+              <button class="btn btn-outline btn-xs admin-only" onclick="openEditCardModal('${groupType}', '${c.id}')">
+                ${ICONS.edit} Засах
+              </button>
+            </div>
+          </div>
+          <div class="em-icon-box ${c.type}">${ICONS[c.type] || ICONS.sum}</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function renderEmergencyCards() {
+      renderCardGrid('emergencyGrid', state.emergencyCards, 'emergency');
+    }
+    function renderAimagCentralCards() {
+      renderCardGrid('aimagCentralGrid', state.aimagCentralCards, 'aimagCentral');
+    }
+    function renderPoliceContacts() {
+      renderCardGrid('policeContactGrid', state.policeContacts, 'police');
+    }
+
+    // БУЛГАН АЙМГИЙН БҮХ СУМДЫН ОНЦГОЙ БАЙДЛЫН УТАС
+    function setSoumFilter(filter, btn) {
+      currentSoumFilter = filter;
+      document.querySelectorAll('#soumFilterPills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderSoums();
+    }
+
+    function renderSoums() {
+      const grid = document.getElementById('soumsGrid');
+      const query = document.getElementById('soumSearchInput').value.trim().toLowerCase();
+
+      const filtered = state.aimagSoums.filter(s => {
+        const matchType = currentSoumFilter === 'all' || s.type === currentSoumFilter;
+        const matchSearch = !query ||
+          s.name.toLowerCase().includes(query) ||
+          s.unit.toLowerCase().includes(query) ||
+          s.phone1.toLowerCase().includes(query) ||
+          (s.phone2 && s.phone2.toLowerCase().includes(query));
+        return matchType && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>Тохирох сум олдсонгүй</h3><p>Сумын нэрийг шалгана уу.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => {
+        const tel1 = cleanTel(s.phone1);
+        const tel2 = s.phone2 ? cleanTel(s.phone2.split('/')[0]) : '';
+        return `
+          <div class="soum-card ${s.highlight ? 'highlight' : ''}">
+            <div class="soum-card-head">
+              <div>
+                <div class="soum-name">${escapeHTML(s.name)}</div>
+                <div class="soum-unit">${escapeHTML(s.unit)}</div>
+              </div>
+              <span class="cat-tag ${s.type === 'unit' ? 'cat-urgent' : 'cat-winter'}">
+                ${s.type === 'unit' ? 'Аврах анги' : 'Онцгой комисс'}
+              </span>
+            </div>
+
+            <div class="soum-phones">
+              <div class="soum-phone-row">
+                <span style="color:var(--slate-500); font-size:12.5px;">Үндсэн утас:</span>
+                <span class="soum-phone-num">${escapeHTML(s.phone1)}</span>
+              </div>
+              ${s.phone2 ? `
+                <div class="soum-phone-row">
+                  <span style="color:var(--slate-500); font-size:12.5px;">Нэмэлт / ЗДТГ:</span>
+                  <span class="soum-phone-num" style="font-size:14px;">${escapeHTML(s.phone2)}</span>
+                </div>
+              ` : ''}
+            </div>
+
+            ${s.note ? `<div style="font-size:12px; color:var(--slate-500); display:flex; align-items:center; gap:5px;">${ICONS.mappin} ${escapeHTML(s.note)}</div>` : ''}
+
+            <div class="soum-card-footer">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <a href="tel:${tel1}" class="btn btn-primary btn-sm">
+                  ${ICONS.phone} Залгах (${escapeHTML(s.phone1)})
+                </a>
+                ${tel2 && tel2 !== tel1 ? `<a href="tel:${tel2}" class="btn btn-outline btn-sm">${ICONS.phone} ${escapeHTML(s.phone2)}</a>` : ''}
+              </div>
+              <div class="admin-only" style="gap:4px;">
+                <button class="btn btn-outline btn-xs" onclick="openSoumModal('${s.id}')">${ICONS.edit}</button>
+                <button class="btn btn-danger btn-xs" onclick="deleteSoum('${s.id}')">${ICONS.trash}</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openSoumModal(soumId = null) {
+      if (!requireAdmin()) return;
+      const s = soumId ? state.aimagSoums.find(x => x.id === soumId) : null;
+      document.getElementById('soumModalTitle').textContent = s ? 'Сумын мэдээлэл засах' : 'Шинэ сум / нэгж нэмэх';
+      document.getElementById('editSoumId').value = s ? s.id : '';
+      document.getElementById('soumNameInput').value = s ? s.name : '';
+      document.getElementById('soumUnitInput').value = s ? s.unit : '';
+      document.getElementById('soumTypeInput').value = s ? s.type : 'commission';
+      document.getElementById('soumPhone1Input').value = s ? s.phone1 : '';
+      document.getElementById('soumPhone2Input').value = s ? (s.phone2 || '') : '';
+      document.getElementById('soumNoteInput').value = s ? (s.note || '') : '';
+      document.getElementById('soumModal').classList.add('open');
+    }
+
+    function saveSoum(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const id = document.getElementById('editSoumId').value;
+      const name = document.getElementById('soumNameInput').value.trim();
+      const unit = document.getElementById('soumUnitInput').value.trim();
+      const type = document.getElementById('soumTypeInput').value;
+      const phone1 = document.getElementById('soumPhone1Input').value.trim();
+      const phone2 = document.getElementById('soumPhone2Input').value.trim();
+      const note = document.getElementById('soumNoteInput').value.trim();
+
+      if (id) {
+        const idx = state.aimagSoums.findIndex(x => x.id === id);
+        if (idx !== -1) state.aimagSoums[idx] = { ...state.aimagSoums[idx], name, unit, type, phone1, phone2, note };
+      } else {
+        state.aimagSoums.push({ id: 'sm_' + Date.now(), name, unit, type, phone1, phone2, note, highlight: false });
+      }
+      saveState();
+      closeModal('soumModal');
+      renderSoums();
+      showToast('Сумын мэдээлэл хадгалагдлаа.');
+    }
+
+    function deleteSoum(id) {
+      if (!requireAdmin()) return;
+      state.aimagSoums = state.aimagSoums.filter(x => x.id !== id);
+      saveState();
+      renderSoums();
+      showToast('Сумын бүртгэл устгагдлаа.');
+    }
+
+    // Мэдээ, Постууд
+    function renderFilterPills() {
+      const items = [
+        { key: 'all', label: 'Бүгд', icon: '' },
+        ...Object.entries(CATEGORIES).map(([k, v]) => ({ key: k, label: v.label, icon: v.icon }))
+      ];
+      document.getElementById('filterPills').innerHTML = items.map(it => `
+        <button class="pill ${currentFilter === it.key ? 'active' : ''}" onclick="setFilter('${it.key}')">
+          ${it.icon} ${it.label}
+        </button>
+      `).join('');
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      renderFilterPills();
+      renderPosts();
+    }
+
+    function renderPosts() {
+      const grid = document.getElementById('postsGrid');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const sorted = [...state.posts].sort((a, b) => {
+        if (a.pinned !== b.pinned) return b.pinned ? 1 : -1;
+        return new Date(b.createdAt) - new Date(a.createdAt);
+      });
+
+      const filtered = sorted.filter(p => {
+        const matchCat = currentFilter === 'all' || p.category === currentFilter;
+        const matchSearch = !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.content.toLowerCase().includes(query) ||
+          p.author.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>Мэдээлэл олдсонгүй</h3><p>Шинэ пост оруулах эсвэл хайлтын үгээ шалгана уу.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const cat = CATEGORIES[p.category] || CATEGORIES.info;
+        return `
+          <article class="post-card ${p.pinned ? 'pinned' : ''}">
+            ${p.image ? `<img class="post-img" src="${p.image}" alt="Зураг" />` : ''}
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="cat-tag ${cat.cls}">
+                  ${p.pinned ? ICONS.pin : cat.icon}
+                  ${p.pinned ? 'ОНЦЛОХ • ' : ''}${cat.label}
+                </span>
+                <span class="post-date">${formatDate(p.createdAt)}</span>
+              </div>
+              <h3 class="post-title">${escapeHTML(p.title)}</h3>
+              <p class="post-excerpt">${escapeHTML(p.content)}</p>
+              <div class="post-footer">
+                <span class="post-author">${escapeHTML(p.author)}</span>
+                <div class="post-actions">
+                  <button class="btn btn-outline btn-sm" onclick="viewItem('post', '${p.id}')">${ICONS.eye} Унших</button>
+                  <button class="btn btn-outline btn-sm admin-only" onclick="editPost('${p.id}')">${ICONS.edit} Засах</button>
+                  <button class="btn btn-danger btn-sm admin-only" onclick="deletePost('${p.id}')">${ICONS.trash}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openPostModal(postToEdit = null) {
+      if (postToEdit && !requireAdmin()) return;
+
+      document.getElementById('postModal').classList.add('open');
+      if (postToEdit) {
+        document.getElementById('postModalTitle').textContent = 'Мэдээ засах';
+        document.getElementById('editPostId').value = postToEdit.id;
+        document.getElementById('postTitleInput').value = postToEdit.title;
+        document.getElementById('postCategoryInput').value = postToEdit.category;
+        document.getElementById('postAuthorInput').value = postToEdit.author;
+        document.getElementById('postContentInput').value = postToEdit.content;
+        document.getElementById('postPinnedInput').checked = !!postToEdit.pinned;
+        postImageData = postToEdit.image || '';
+      } else {
+        document.getElementById('postModalTitle').textContent = 'Шинэ мэдээ / Пост оруулах';
+        document.getElementById('editPostId').value = '';
+        document.getElementById('postTitleInput').value = '';
+        document.getElementById('postCategoryInput').value = 'info';
+        document.getElementById('postAuthorInput').value = isAdmin ? 'Бүрэгхангай сумын Онцгой комисс' : '';
+        document.getElementById('postContentInput').value = '';
+        document.getElementById('postPinnedInput').checked = false;
+        postImageData = '';
+      }
+      document.getElementById('postImageInput').value = '';
+      updateImagePreview('post');
+    }
+
+    function savePost(e) {
+      e.preventDefault();
+      const id = document.getElementById('editPostId').value;
+      if (id && !requireAdmin()) return;
+
+      const title = document.getElementById('postTitleInput').value.trim();
+      const category = document.getElementById('postCategoryInput').value;
+      const author = document.getElementById('postAuthorInput').value.trim() || 'Иргэн / Мэдээлэгч';
+      const content = document.getElementById('postContentInput').value.trim();
+      const pinned = isAdmin ? document.getElementById('postPinnedInput').checked : false;
+
+      const backup = JSON.stringify(state.posts);
+      if (id) {
+        const idx = state.posts.findIndex(p => p.id === id);
+        if (idx !== -1) state.posts[idx] = { ...state.posts[idx], title, category, author, content, pinned, image: postImageData };
+      } else {
+        state.posts.unshift({
+          id: 'post_' + Date.now(),
+          title, category, author, content, pinned, image: postImageData,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      if (!saveState()) { state.posts = JSON.parse(backup); return; }
+      closeModal('postModal');
+      renderPosts();
+      showToast(id ? 'Мэдээ шинэчлэгдлээ.' : 'Шинэ пост амжилттай нийтлэгдлээ!');
+    }
+
+    function editPost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (p) openPostModal(p);
+    }
+
+    function deletePost(id) {
+      if (!requireAdmin()) return;
+      state.posts = state.posts.filter(p => p.id !== id);
+      saveState(); renderPosts(); showToast('Пост устгагдлаа.');
+    }
+
+    // ЦАГДААГИЙН ХЭРЭГ, ЗӨРЧИЛ
+    function renderCaseFilterPills() {
+      const counts = { all: state.policeCases.length };
+      Object.keys(CASE_CATEGORIES).forEach(k => counts[k] = 0);
+      state.policeCases.forEach(c => {
+        if (counts[c.category] !== undefined) counts[c.category]++;
+      });
+
+      const items = [
+        { key: 'all', label: 'Бүх хэрэг', icon: '' },
+        ...Object.entries(CASE_CATEGORIES).map(([k, v]) => ({ key: k, label: v.label, icon: v.icon }))
+      ];
+      document.getElementById('caseFilterPills').innerHTML = items.map(it => `
+        <button class="pill police-pill ${currentCaseFilter === it.key ? 'active' : ''}" onclick="setCaseFilter('${it.key}')">
+          ${it.icon} ${it.label} <span class="pill-count">${counts[it.key] || 0}</span>
+        </button>
+      `).join('');
+    }
+
+    function setCaseFilter(cat) {
+      currentCaseFilter = cat;
+      renderCaseFilterPills();
+      renderCases();
+    }
+
+    function renderCases() {
+      const grid = document.getElementById('casesGrid');
+      const query = document.getElementById('caseSearchInput').value.trim().toLowerCase();
+      const statusF = document.getElementById('caseStatusFilter').value;
+
+      const sorted = [...state.policeCases].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      const filtered = sorted.filter(c => {
+        const matchCat = currentCaseFilter === 'all' || c.category === currentCaseFilter;
+        const matchStatus = statusF === 'all' || c.status === statusF;
+        const matchSearch = !query ||
+          c.title.toLowerCase().includes(query) ||
+          c.desc.toLowerCase().includes(query) ||
+          c.location.toLowerCase().includes(query);
+        return matchCat && matchStatus && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>Энэ ангилалд бүртгэгдсэн хэрэг алга байна</h3><p>Шинэ мэдээлэл нэмэх эсвэл шүүлтүүрээ өөрчилнө үү.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(c => {
+        const cat = CASE_CATEGORIES[c.category] || CASE_CATEGORIES.order;
+        const st = CASE_STATUS[c.status] || CASE_STATUS.investigating;
+        return `
+          <article class="post-card">
+            <div class="post-body">
+              <div class="post-meta">
+                <span class="cat-tag ${cat.cls}">${cat.icon} ${cat.label}</span>
+                <span class="rep-status ${st.cls}">${st.label}</span>
+              </div>
+              <h3 class="post-title">${escapeHTML(c.title)}</h3>
+              <div style="font-size:12.5px; color:var(--blue-700); font-weight:600; display:flex; align-items:center; gap:5px;">
+                ${ICONS.mappin} ${escapeHTML(c.location)} • <span style="color:var(--slate-400); font-weight:500;">${formatDate(c.createdAt)}</span>
+              </div>
+              <p class="post-excerpt">${escapeHTML(c.desc)}</p>
+              <div class="post-footer">
+                <span class="post-author">${escapeHTML(c.author)}</span>
+                <div class="post-actions">
+                  <button class="btn btn-outline btn-sm" onclick="viewItem('case', '${c.id}')">${ICONS.eye} Дэлгэрэнгүй</button>
+                  <button class="btn btn-outline btn-sm admin-only" onclick="openCaseModal('${c.id}')">${ICONS.edit} Засах</button>
+                  <button class="btn btn-danger btn-sm admin-only" onclick="deleteCase('${c.id}')">${ICONS.trash}</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openCaseModal(caseId = null) {
+      if (caseId && !requireAdmin()) return;
+      const c = caseId ? state.policeCases.find(x => x.id === caseId) : null;
+
+      document.getElementById('caseModalTitle').textContent = c ? 'Хэрэг, зөрчлийн мэдээлэл засах' : 'Хэрэг, зөрчил / Сэрэмжлүүлэг нэмэх';
+      document.getElementById('editCaseId').value = c ? c.id : '';
+      document.getElementById('caseTitleInput').value = c ? c.title : '';
+      document.getElementById('caseCategoryInput').value = c ? c.category : 'livestock';
+      document.getElementById('caseLocationInput').value = c ? c.location : '';
+      document.getElementById('caseAuthorInput').value = c ? c.author : (isAdmin ? 'Цагдаагийн хэсэг' : '');
+      document.getElementById('caseStatusInput').value = c ? c.status : 'investigating';
+      document.getElementById('caseDescInput').value = c ? c.desc : '';
+      document.getElementById('caseModal').classList.add('open');
+    }
+
+    function saveCase(e) {
+      e.preventDefault();
+      const id = document.getElementById('editCaseId').value;
+      if (id && !requireAdmin()) return;
+
+      const title = document.getElementById('caseTitleInput').value.trim();
+      const category = document.getElementById('caseCategoryInput').value;
+      const location = document.getElementById('caseLocationInput').value.trim();
+      const author = document.getElementById('caseAuthorInput').value.trim() || 'Иргэн / Мэдээлэгч';
+      const status = isAdmin ? document.getElementById('caseStatusInput').value : 'investigating';
+      const desc = document.getElementById('caseDescInput').value.trim();
+
+      if (id) {
+        const idx = state.policeCases.findIndex(x => x.id === id);
+        if (idx !== -1) state.policeCases[idx] = { ...state.policeCases[idx], title, category, location, author, status, desc };
+      } else {
+        state.policeCases.unshift({
+          id: 'case_' + Date.now(),
+          title, category, location, author, status, desc,
+          createdAt: new Date().toISOString()
+        });
+      }
+
+      saveState();
+      closeModal('caseModal');
+      renderCaseFilterPills();
+      renderCases();
+      showToast(id ? 'Хэргийн мэдээлэл шинэчлэгдлээ.' : 'Шинэ хэрэг, мэдээлэл бүртгэгдлээ.');
+    }
+
+    function deleteCase(id) {
+      if (!requireAdmin()) return;
+      state.policeCases = state.policeCases.filter(x => x.id !== id);
+      saveState(); renderCaseFilterPills(); renderCases(); showToast('Хэргийн бүртгэл устгагдлаа.');
+    }
+
+    function viewItem(type, id) {
+      const badge = document.getElementById('viewCatBadge');
+      const img = document.getElementById('viewImg');
+
+      if (type === 'post') {
+        const p = state.posts.find(x => x.id === id);
+        if (!p) return;
+        const cat = CATEGORIES[p.category] || CATEGORIES.info;
+        badge.className = 'cat-tag ' + cat.cls;
+        badge.innerHTML = `${cat.icon} ${cat.label}`;
+        if (p.image) { img.src = p.image; img.style.display = 'block'; }
+        else { img.style.display = 'none'; }
+        document.getElementById('viewTitle').textContent = p.title;
+        document.getElementById('viewMeta').textContent = `${p.author} • ${formatDate(p.createdAt)}`;
+        document.getElementById('viewContent').textContent = p.content;
+      } else {
+        const c = state.policeCases.find(x => x.id === id);
+        if (!c) return;
+        const cat = CASE_CATEGORIES[c.category] || CASE_CATEGORIES.order;
+        const st = CASE_STATUS[c.status] || CASE_STATUS.investigating;
+        badge.className = 'cat-tag ' + cat.cls;
+        badge.innerHTML = `${cat.icon} ${cat.label} (${st.label})`;
+        img.style.display = 'none';
+        document.getElementById('viewTitle').textContent = c.title;
+        document.getElementById('viewMeta').textContent = `${c.location} • ${c.author} • ${formatDate(c.createdAt)}`;
+        document.getElementById('viewContent').textContent = c.desc;
+      }
+      document.getElementById('viewModal').classList.add('open');
+    }
+
+    // АЛБАН ХААГЧИД (ОБА болон ЦАГДАА)
+    function renderStaff(group) {
+      const list = group === 'police' ? state.policeStaff : state.staff;
+      const grid = document.getElementById(group === 'police' ? 'policeStaffGrid' : 'staffGrid');
+      const isPolice = group === 'police';
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><h3>Албан хаагчийн мэдээлэл алга байна</h3><p>Админ эрхээр нэвтэрч албан хаагч нэмнэ үү.</p></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(st => {
+        const tel = cleanTel(st.phone);
+        return `
+        <div class="staff-card">
+          <div class="staff-card-top ${isPolice ? 'police-top' : ''}">
+            ${st.badge ? `<span class="staff-badge">${escapeHTML(st.badge)}</span>` : ''}
+          </div>
+          <div class="staff-avatar-wrap">
+            ${st.image ? `<img src="${st.image}" alt="${escapeHTML(st.name)}" />` : ICONS.officer}
+          </div>
+          <div class="staff-body">
+            <div class="staff-name">${escapeHTML(st.name)}</div>
+            <div class="staff-role ${isPolice ? 'police-role' : ''}">${escapeHTML(st.role)}</div>
+            <p class="staff-bio">${escapeHTML(st.bio)}</p>
+            <div>
+              <a href="tel:${tel}" class="staff-phone">${ICONS.phone} ${escapeHTML(st.phone)}</a>
+            </div>
+            <div class="staff-actions admin-only">
+              <button class="btn btn-outline btn-sm" onclick="openStaffModal('${group}', '${st.id}')">${ICONS.edit} Засах</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteStaff('${group}', '${st.id}')">${ICONS.trash} Устгах</button>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    function openStaffModal(group, staffId = null) {
+      if (!requireAdmin()) return;
+      const list = group === 'police' ? state.policeStaff : state.staff;
+      const st = staffId ? list.find(s => s.id === staffId) : null;
+
+      document.getElementById('staffModalTitle').textContent = st ? 'Албан хаагчийн мэдээлэл засах' : 'Шинэ албан хаагч нэмэх';
+      document.getElementById('editStaffId').value = st ? st.id : '';
+      document.getElementById('editStaffGroup').value = group;
+      document.getElementById('staffNameInput').value = st ? st.name : '';
+      document.getElementById('staffRoleInput').value = st ? st.role : '';
+      document.getElementById('staffBadgeInput').value = st ? (st.badge || '') : '';
+      document.getElementById('staffPhoneInput').value = st ? st.phone : '';
+      document.getElementById('staffBioInput').value = st ? st.bio : '';
+      staffImageData = st ? (st.image || '') : '';
+      document.getElementById('staffImageInput').value = '';
+      updateImagePreview('staff');
+      document.getElementById('staffModal').classList.add('open');
+    }
+
+    function saveStaff(e) {
+      e.preventDefault();
+      if (!requireAdmin()) return;
+      const id = document.getElementById('editStaffId').value;
+      const group = document.getElementById('editStaffGroup').value;
+      const list = group === 'police' ? state.policeStaff : state.staff;
+
+      const name = document.getElementById('staffNameInput').value.trim();
+      const role = document.getElementById('staffRoleInput').value.trim();
+      const badge = document.getElementById('staffBadgeInput').value.trim();
+      const phone = document.getElementById('staffPhoneInput').value.trim();
+      const bio = document.getElementById('staffBioInput').value.trim();
+
+      const backup = JSON.stringify(list);
+      if (id) {
+        const idx = list.findIndex(s => s.id === id);
+        if (idx !== -1) list[idx] = { ...list[idx], name, role, badge, phone, bio, image: staffImageData };
+      } else {
+        list.push({ id: 'st_' + Date.now(), name, role, badge, phone, bio, image: staffImageData });
+      }
+
+      if (!saveState()) {
+        if (group === 'police') state.policeStaff = JSON.parse(backup);
+        else state.staff = JSON.parse(backup);
+        return;
+      }
+      closeModal('staffModal');
+      renderStaff(group);
+      showToast(id ? 'Мэдээлэл шинэчлэгдлээ.' : 'Шинэ албан хаагч нэмэгдлээ.');
+    }
+
+    function deleteStaff(group, id) {
+      if (!requireAdmin()) return;
+      if (group === 'police') state.policeStaff = state.policeStaff.filter(s => s.id !== id);
+      else state.staff = state.staff.filter(s => s.id !== id);
+      saveState();
+      renderStaff(group);
+      showToast('Албан хаагчийг устгалаа.');
+    }
+
+    function openEditStaffBannerModal(group) {
+      const isPol = group === 'police';
+      openGenericModal('Хэсгийн гарчиг засах', `
+        <div class="form-group">
+          <label>Гарчиг</label>
+          <input type="text" id="gSecBTitle" class="form-control" value="${escapeHTML(isPol ? state.policeTitle : state.staffSectionTitle)}" required />
+        </div>
+        <div class="form-group">
+          <label>Тайлбар</label>
+          <input type="text" id="gSecBDesc" class="form-control" value="${escapeHTML(isPol ? state.policeSubtitle : state.staffSectionDesc)}" required />
+        </div>
+      `, () => {
+        if (isPol) {
+          state.policeTitle = document.getElementById('gSecBTitle').value.trim();
+          state.policeSubtitle = document.getElementById('gSecBDesc').value.trim();
+        } else {
+          state.staffSectionTitle = document.getElementById('gSecBTitle').value.trim();
+          state.staffSectionDesc = document.getElementById('gSecBDesc').value.trim();
+        }
+      });
+    }
+
+    // Зураг боловсруулах
+    function handleImageUpload(event, target) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const MAX_W = target === 'staff' ? 450 : 850;
+          let w = img.width, h = img.height;
+          if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          if (target === 'staff') staffImageData = dataUrl;
+          else postImageData = dataUrl;
+          updateImagePreview(target);
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function updateImagePreview(target) {
+      const data = target === 'staff' ? staffImageData : postImageData;
+      const prev = document.getElementById(target === 'staff' ? 'staffImagePreview' : 'postImagePreview');
+      const btn = document.getElementById(target === 'staff' ? 'removeStaffImgBtn' : 'removePostImgBtn');
+      if (data) { prev.src = data; prev.style.display = 'block'; btn.style.display = 'inline-flex'; }
+      else { prev.style.display = 'none'; btn.style.display = 'none'; }
+    }
+
+    function removeUploadedImage(target) {
+      if (target === 'staff') { staffImageData = ''; document.getElementById('staffImageInput').value = ''; }
+      else { postImageData = ''; document.getElementById('postImageInput').value = ''; }
+      updateImagePreview(target);
+    }
+
+    // Сумын мэдээлэл
+    function renderSumSections() {
+      document.getElementById('sumInfoContainer').innerHTML = state.sumSections.map(sec => `
+        <div class="card">
+          <div class="card-header">
+            <h2>${escapeHTML(sec.title)}</h2>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-xs admin-only" onclick="openEditSectionTitleModal('${sec.id}')">${ICONS.edit} Гарчиг</button>
+              <button class="btn btn-primary btn-xs admin-only" onclick="openSumItemModal('${sec.id}')">${ICONS.plus} Нэмэх</button>
+            </div>
+          </div>
+          <ul class="info-list">
+            ${sec.items.map(item => `
+              <li class="info-item">
+                <div><strong>${escapeHTML(item.label)}:</strong> ${escapeHTML(item.text)}</div>
+                <div class="info-item-actions admin-only">
+                  <button class="btn btn-outline btn-xs" onclick="openSumItemModal('${sec.id}', '${item.id}')">${ICONS.edit}</button>
+                  <button class="btn btn-danger btn-xs" onclick="deleteSumItem('${sec.id}', '${item.id}')">${ICONS.trash}</button>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+    }
+
+    // Иргэдийн дуудлага
+    function submitCitizenReport(e) {
+      e.preventDefault();
+      state.reports.unshift({
+        id: 'rep_' + Date.now(),
+        name: document.getElementById('repName').value.trim(),
+        phone: document.getElementById('repPhone').value.trim(),
+        location: document.getElementById('repLocation').value.trim(),
+        message: document.getElementById('repMessage').value.trim(),
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      e.target.reset();
+      renderReports();
+      showToast('Таны мэдээлэл амжилттай бүртгэгдлээ!');
+    }
+
+    function renderReports() {
+      const list = document.getElementById('reportsList');
+      if (state.reports.length === 0) {
+        list.innerHTML = '<p style="color:var(--slate-500); font-size:14px;">Одоогоор бүртгэгдсэн мэдээлэл алга байна.</p>';
+        return;
+      }
+      list.innerHTML = state.reports.map(r => {
+        const isDone = r.status === 'done';
+        return `
+          <div style="background:var(--slate-50); padding:14px; border-radius:12px; border:1px solid var(--slate-200);">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <div><strong>${escapeHTML(r.name)}</strong> • <span style="color:var(--slate-500); font-size:13px;">${escapeHTML(r.phone)}</span></div>
+              <span class="rep-status ${isDone ? 'done' : 'pending'}">${isDone ? 'Шийдвэрлэсэн' : 'Хүлээгдэж буй'}</span>
+            </div>
+            <div style="font-size:12.5px; color:var(--orange-600); font-weight:600; margin-bottom:6px;">
+              Байршил: ${escapeHTML(r.location)} • ${formatDate(r.createdAt)}
+            </div>
+            <div style="font-size:13.5px; color:var(--slate-700); white-space:pre-line;">${escapeHTML(r.message)}</div>
+            <div class="admin-only" style="margin-top:10px; gap:6px;">
+              <button class="btn ${isDone ? 'btn-outline' : 'btn-success'} btn-xs" onclick="toggleReportStatus('${r.id}')">
+                ${isDone ? 'Хүлээгдэж буй болгох' : 'Шийдвэрлэсэн болгох'}
+              </button>
+              <button class="btn btn-danger btn-xs" onclick="deleteReport('${r.id}')">${ICONS.trash} Устгах</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleReportStatus(id) {
+      if (!requireAdmin()) return;
+      const r = state.reports.find(x => x.id === id);
+      if (r) { r.status = r.status === 'done' ? 'pending' : 'done'; saveState(); renderReports(); showToast('Төлөв шинэчлэгдлээ.'); }
+    }
+
+    function deleteReport(id) {
+      if (!requireAdmin()) return;
+      state.reports = state.reports.filter(r => r.id !== id);
+      saveState(); renderReports(); showToast('Мэдээлэл устгагдлаа.');
+    }
+
+    // Ерөнхий засах модал
+    function openGenericModal(title, fieldsHtml, onSubmit) {
+      if (!requireAdmin()) return;
+      document.getElementById('genericModalTitle').textContent = title;
+      const form = document.getElementById('genericEditForm');
+      form.innerHTML = fieldsHtml + `
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline" onclick="closeModal('genericEditModal')">Болих</button>
+          <button type="submit" class="btn btn-primary">Хадгалах</button>
+        </div>
+      `;
+      form.onsubmit = function(e) {
+        e.preventDefault();
+        onSubmit();
+        saveState();
+        renderAll();
+        closeModal('genericEditModal');
+        showToast('Мэдээлэл хадгалагдлаа.');
+      };
+      document.getElementById('genericEditModal').classList.add('open');
+    }
+
+    function openEditAlertModal() {
+      openGenericModal('Шуурхай сэрэмжлүүлэг засах', `
+        <div class="form-group">
+          <label>Анхааруулгын текст</label>
+          <textarea id="gAlertText" class="form-control" required>${escapeHTML(state.topAlert)}</textarea>
+        </div>
+      `, () => { state.topAlert = document.getElementById('gAlertText').value.trim(); });
+    }
+
+    function openEditHeaderModal() {
+      openGenericModal('Сайтын гарчиг & Дугаар засах', `
+        <div class="form-group">
+          <label>Байгууллагын нэр / Гарчиг</label>
+          <input type="text" id="gSiteTitle" class="form-control" value="${escapeHTML(state.siteTitle)}" required />
+        </div>
+        <div class="form-group">
+          <label>Дэд гарчиг</label>
+          <input type="text" id="gSiteSub" class="form-control" value="${escapeHTML(state.siteSubtitle)}" required />
+        </div>
+        <div class="form-group">
+          <label>Дээд шуурхай утасны дугаар</label>
+          <input type="text" id="gHotline" class="form-control" value="${escapeHTML(state.headerHotline)}" required />
+        </div>
+      `, () => {
+        state.siteTitle = document.getElementById('gSiteTitle').value.trim();
+        state.siteSubtitle = document.getElementById('gSiteSub').value.trim();
+        state.headerHotline = document.getElementById('gHotline').value.trim();
+      });
+    }
+
+    function openEditCardModal(type, cardId) {
+      let list = state.emergencyCards;
+      if (type === 'police') list = state.policeContacts;
+      if (type === 'aimagCentral') list = state.aimagCentralCards;
+      const card = list.find(c => c.id === cardId);
+      if (!card) return;
+      openGenericModal('Мэдээлэл / Дугаар засах', `
+        <div class="form-group">
+          <label>Алба / Хэлтсийн нэр</label>
+          <input type="text" id="gCardLabel" class="form-control" value="${escapeHTML(card.label)}" required />
+        </div>
+        <div class="form-group">
+          <label>Утасны дугаар эсвэл Байршил</label>
+          <input type="text" id="gCardNum" class="form-control" value="${escapeHTML(card.number)}" required />
+        </div>
+      `, () => {
+        card.label = document.getElementById('gCardLabel').value.trim();
+        card.number = document.getElementById('gCardNum').value.trim();
+      });
+    }
+
+    function openEditSectionTitleModal(secId) {
+      const sec = state.sumSections.find(s => s.id === secId);
+      if (!sec) return;
+      openGenericModal('Хэсгийн гарчиг засах', `
+        <div class="form-group">
+          <label>Гарчиг</label>
+          <input type="text" id="gSecTitle" class="form-control" value="${escapeHTML(sec.title)}" required />
+        </div>
+      `, () => { sec.title = document.getElementById('gSecTitle').value.trim(); });
+    }
+
+    function openSumItemModal(secId, itemId = null) {
+      const sec = state.sumSections.find(s => s.id === secId);
+      if (!sec) return;
+      const item = itemId ? sec.items.find(i => i.id === itemId) : null;
+      openGenericModal(item ? 'Мэдээлэл засах' : 'Шинэ мэдээлэл нэмэх', `
+        <div class="form-group">
+          <label>Гарчиг / Төрөл</label>
+          <input type="text" id="gItemLabel" class="form-control" value="${item ? escapeHTML(item.label) : ''}" required />
+        </div>
+        <div class="form-group">
+          <label>Тайлбар</label>
+          <textarea id="gItemText" class="form-control" required>${item ? escapeHTML(item.text) : ''}</textarea>
+        </div>
+      `, () => {
+        const label = document.getElementById('gItemLabel').value.trim();
+        const text = document.getElementById('gItemText').value.trim();
+        if (item) { item.label = label; item.text = text; }
+        else { sec.items.push({ id: 'item_' + Date.now(), label, text }); }
+      });
+    }
+
+    function deleteSumItem(secId, itemId) {
+      if (!requireAdmin()) return;
+      const sec = state.sumSections.find(s => s.id === secId);
+      if (!sec) return;
+      sec.items = sec.items.filter(i => i.id !== itemId);
+      saveState(); renderSumSections(); showToast('Мэдээлэл устгагдлаа.');
+    }
+
+    // Нөөцлөх & Сэргээх
+    function exportData() {
+      if (!requireAdmin()) return;
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'bulgan-buregkhangai-ob-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Нөөц файл татагдлаа.');
+    }
+
+    function importData(event) {
+      if (!requireAdmin()) return;
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.posts)) {
+            state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+            saveState(); renderAll();
+            showToast('Бүх мэдээллийг амжилттай сэргээлээ!');
+          } else showToast('Файлын бүтэц буруу байна.');
+        } catch (err) { showToast('Алдаатай файл байна.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function showToast(msg) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      })[m]);
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
+
+
