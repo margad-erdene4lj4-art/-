@@ -1,3 +1,5 @@
+(<!DOCTYPE html>-ээс </html> хүртэл) кодыг хуулж аваарай:
+
 <!DOCTYPE html>
 <html lang="mn">
 <head>
@@ -36,7 +38,12 @@
     .bg-overlay {
       position: fixed; inset: 0; z-index: -1;
       background: linear-gradient(180deg, rgba(6,18,36,0.45) 0%, rgba(9,25,48,0.58) 45%, rgba(10,22,40,0.72) 100%);
-      backdrop-filter: blur(2px);
+      backdrop-filter: blur(2px); transition: background 0.5s ease;
+    }
+    body.xmas-mode .bg-overlay {
+      background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.14), transparent 45%),
+                  radial-gradient(circle at 80% 10%, rgba(250, 204, 21, 0.12), transparent 40%),
+                  linear-gradient(180deg, rgba(5,19,38,0.48) 0%, rgba(8,28,54,0.6) 45%, rgba(7,20,38,0.76) 100%);
     }
     svg.ico {
       width: 18px; height: 18px; flex-shrink: 0; stroke: currentColor; fill: none;
@@ -44,6 +51,81 @@
     }
     .admin-only { display: none !important; }
     body.is-admin .admin-only { display: inline-flex !important; }
+
+    /* ===== Шинэ жилийн эффект & Он гарах тоолуур ===== */
+    #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; display: none; }
+    body.xmas-mode #snowCanvas { display: block; }
+    .brand-logo-wrap { position: relative; display: inline-flex; flex-shrink: 0; }
+    .xmas-hat {
+      position: absolute; top: -15px; right: -8px; width: 42px; height: 42px; z-index: 5;
+      pointer-events: none; transform: rotate(16deg); filter: drop-shadow(0 4px 6px rgba(0,0,0,0.45));
+      display: none; animation: hatBob 3.6s ease-in-out infinite;
+    }
+    body.xmas-mode .xmas-hat { display: block; }
+    @keyframes hatBob { 0%, 100% { transform: rotate(16deg) translateY(0); } 50% { transform: rotate(19deg) translateY(-2px); } }
+
+    .xmas-greeting-pill {
+      display: none; align-items: center; gap: 6px;
+      background: linear-gradient(135deg, rgba(220,38,38,0.9), rgba(234,88,12,0.9));
+      border: 1px solid rgba(253, 224, 71, 0.55); color: #fef08a;
+      padding: 4px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.3px; box-shadow: 0 4px 14px rgba(220,38,38,0.35);
+      animation: xmasGlow 2.4s ease-in-out infinite;
+    }
+    body.xmas-mode .xmas-greeting-pill { display: inline-flex; }
+    @keyframes xmasGlow { 0%, 100% { box-shadow: 0 4px 14px rgba(220,38,38,0.35); } 50% { box-shadow: 0 4px 20px rgba(253,224,71,0.55); } }
+
+    .xmas-countdown-bar {
+      display: none;
+      background: linear-gradient(135deg, rgba(10,31,56,0.9), rgba(23,58,104,0.88), rgba(153,27,27,0.78));
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(253, 224, 71, 0.38); border-radius: var(--radius);
+      padding: 15px 22px; margin-bottom: 22px; color: #fff;
+      align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(5,17,32,0.22), inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    body.xmas-mode .xmas-countdown-bar { display: flex; }
+    .xmas-cd-left { display: flex; align-items: center; gap: 14px; }
+    .xmas-cd-icon {
+      width: 48px; height: 48px; border-radius: 14px; flex-shrink: 0;
+      background: rgba(253, 224, 71, 0.16); border: 1px solid rgba(253, 224, 71, 0.4);
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .xmas-cd-title { font-size: 16.5px; font-weight: 800; color: #fef08a; }
+    .xmas-cd-sub { font-size: 13px; color: #e2e8f0; margin-top: 2px; }
+    .xmas-cd-boxes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .xmas-cd-box {
+      min-width: 68px; padding: 8px 12px; border-radius: 13px; text-align: center;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .xmas-cd-num { display: block; font-size: 22px; font-weight: 800; color: #fde047; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .xmas-cd-box.sec .xmas-cd-num { color: #fb923c; }
+    .xmas-cd-lbl { display: block; font-size: 11px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 2px; }
+
+    .xmas-garland {
+      display: none; position: relative; width: 100%; height: 22px; overflow: hidden;
+      background: linear-gradient(180deg, rgba(5,17,32,0.55), transparent);
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+    body.xmas-mode .xmas-garland { display: block; }
+    .xmas-wire { position: absolute; top: 0; left: 0; right: 0; height: 8px; border-bottom: 2px solid rgba(203, 213, 225, 0.4); border-radius: 0 0 50% 50%; }
+    .xmas-bulbs { display: flex; justify-content: space-around; align-items: flex-start; max-width: 1400px; margin: 0 auto; padding: 0 6px; }
+    .xmas-bulb { position: relative; width: 10px; height: 14px; border-radius: 50% 50% 60% 60%; margin-top: 4px; animation: bulbTwinkle 1.8s infinite alternate ease-in-out; }
+    .xmas-bulb::before { content: ""; position: absolute; top: -4px; left: 2px; width: 6px; height: 5px; background: #1e293b; border-radius: 2px 2px 0 0; }
+    .xmas-bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 2px 12px #ef4444, 0 0 20px rgba(239,68,68,0.75); animation-delay: 0s; }
+    .xmas-bulb:nth-child(4n+2) { background: #facc15; box-shadow: 0 2px 12px #facc15, 0 0 20px rgba(250,204,21,0.8); animation-delay: 0.45s; }
+    .xmas-bulb:nth-child(4n+3) { background: #38bdf8; box-shadow: 0 2px 12px #38bdf8, 0 0 20px rgba(56,189,248,0.8); animation-delay: 0.9s; }
+    .xmas-bulb:nth-child(4n+4) { background: #22c55e; box-shadow: 0 2px 12px #22c55e, 0 0 20px rgba(34,197,94,0.8); animation-delay: 1.35s; }
+    @keyframes bulbTwinkle { 0% { opacity: 0.45; transform: scale(0.92); filter: brightness(0.8); } 100% { opacity: 1; transform: scale(1.08); filter: brightness(1.3); } }
+
+    body.xmas-mode .em-card, body.xmas-mode .post-card, body.xmas-mode .soum-card, body.xmas-mode .staff-card, body.xmas-mode .card {
+      box-shadow: 0 6px 20px rgba(5, 17, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    body.xmas-mode .section-banner { border-top: 2px solid rgba(255, 255, 255, 0.45); box-shadow: 0 12px 32px rgba(5, 17, 32, 0.22), 0 0 22px rgba(56, 189, 248, 0.12); }
+    .btn-xmas-active {
+      background: linear-gradient(135deg, rgba(14,165,233,0.3), rgba(220,38,38,0.28)) !important;
+      border-color: rgba(253, 224, 71, 0.65) !important; color: #fef08a !important;
+    }
 
     .alert-bar {
       background: linear-gradient(90deg, rgba(153,27,27,0.94), rgba(220,38,38,0.94), rgba(185,28,28,0.94));
@@ -62,17 +144,14 @@
     header {
       background: linear-gradient(135deg, rgba(10,31,56,0.84), rgba(17,50,88,0.78));
       backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); color: #fff;
-      border-bottom: 3px solid var(--orange-500); box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+      border-bottom: 3px solid var(--orange-500); box-shadow: 0 8px 32px rgba(0,0,0,0.22); position: relative;
     }
     .header-inner {
       max-width: 1260px; margin: 0 auto; padding: 18px 24px;
       display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 16px; }
-    .brand-logo {
-      width: 72px; height: 72px; flex-shrink: 0;
-      filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45)); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
-    }
+    .brand-logo { width: 72px; height: 72px; flex-shrink: 0; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45)); transition: transform 0.25s cubic-bezier(0.22,1,0.36,1); }
     .brand-logo:hover { transform: scale(1.06) rotate(-1deg); }
     .brand-title h1 { font-size: 20px; font-weight: 800; letter-spacing: 0.3px; line-height: 1.25; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
     .brand-title p { font-size: 13px; color: #e2e8f0; margin-top: 3px; }
@@ -85,15 +164,13 @@
     .hotline-pill strong { color: #fde047; font-size: 16px; letter-spacing: 0.5px; }
     .admin-status-badge {
       background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.55); color: #6ee7b7;
-      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700;
-      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
     }
 
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       padding: 9px 16px; border-radius: 11px; border: none; cursor: pointer;
-      font-weight: 600; font-size: 13.5px; font-family: inherit; text-decoration: none;
-      transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
+      font-weight: 600; font-size: 13.5px; font-family: inherit; text-decoration: none; transition: all 0.2s cubic-bezier(0.22,1,0.36,1);
     }
     .btn:active { transform: scale(0.96); }
     .btn-primary { background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; box-shadow: 0 4px 14px rgba(249,115,22,0.38); }
@@ -159,11 +236,21 @@
     .em-card-left { display: flex; flex-direction: column; gap: 3px; }
     .em-card-label { font-size: 12.5px; color: var(--slate-500); font-weight: 600; }
     .em-card-num { font-size: 21px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.3px; }
+    .em-card-sub { font-size: 12px; color: var(--slate-600); font-weight: 500; margin-top: 2px; }
     .em-icon-box { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .em-icon-box.fire { background: var(--red-50); color: var(--red-600); }
     .em-icon-box.police { background: var(--blue-50); color: var(--blue-600); }
     .em-icon-box.med { background: var(--emerald-50); color: var(--emerald-600); }
     .em-icon-box.sum { background: #fff7ed; color: var(--orange-600); }
+
+    .sum-intro-card { margin-bottom: 22px; }
+    .sum-intro-lead { font-size: 15px; color: var(--slate-700); white-space: pre-line; line-height: 1.75; }
+    .sum-bag-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(203,213,225,0.55); }
+    .bag-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      border-radius: 999px; background: rgba(10,31,56,0.08); border: 1px solid rgba(10,31,56,0.14);
+      font-size: 12.5px; font-weight: 700; color: var(--navy-900);
+    }
 
     .toolbar {
       background: var(--glass-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
@@ -233,10 +320,7 @@
     .soum-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
     .soum-name { font-size: 17px; font-weight: 800; color: var(--navy-900); }
     .soum-unit { font-size: 12.5px; color: var(--slate-500); font-weight: 600; }
-    .soum-phones {
-      display: flex; flex-direction: column; gap: 6px; background: rgba(248,250,252,0.85);
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--slate-200);
-    }
+    .soum-phones { display: flex; flex-direction: column; gap: 6px; background: rgba(248,250,252,0.85); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--slate-200); }
     .soum-phone-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13.5px; }
     .soum-phone-num { font-weight: 800; color: var(--navy-900); font-size: 15px; }
     .soum-card-footer { margin-top: auto; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 6px; }
@@ -248,10 +332,7 @@
       border-radius: var(--radius); margin-bottom: 22px; display: flex; align-items: center;
       justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow-md);
     }
-    .section-banner.police-banner {
-      background: linear-gradient(135deg, rgba(11,28,62,0.9), rgba(30,58,138,0.86), rgba(29,78,216,0.84));
-      border-bottom: 3px solid #60a5fa;
-    }
+    .section-banner.police-banner { background: linear-gradient(135deg, rgba(11,28,62,0.9), rgba(30,58,138,0.86), rgba(29,78,216,0.84)); border-bottom: 3px solid #60a5fa; }
     .section-banner h2 { font-size: 20px; font-weight: 800; }
     .section-banner p { font-size: 13.5px; color: #dbeafe; margin-top: 4px; }
     .sub-heading {
@@ -268,15 +349,9 @@
       overflow: hidden; display: flex; flex-direction: column; transition: all 0.22s cubic-bezier(0.22,1,0.36,1);
     }
     .staff-card:hover { background: rgba(255,255,255,0.96); box-shadow: var(--shadow-md); transform: translateY(-4px); }
-    .staff-card-top {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-700));
-      height: 76px; position: relative; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px;
-    }
+    .staff-card-top { background: linear-gradient(135deg, var(--navy-900), var(--navy-700)); height: 76px; position: relative; display: flex; justify-content: flex-end; align-items: flex-start; padding: 12px; }
     .staff-card-top.police-top { background: linear-gradient(135deg, #0f172a, #1e40af); }
-    .staff-badge {
-      background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.28);
-      color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-    }
+    .staff-badge { background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); border: 1px solid rgba(255,255,255,0.28); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
     .staff-avatar-wrap {
       margin: -48px auto 12px; width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff;
       background: var(--slate-100); box-shadow: var(--shadow-md); overflow: hidden;
@@ -301,31 +376,21 @@
       background: var(--glass-card); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm); border: 1px solid var(--glass-border);
     }
-    .card-header {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(203,213,225,0.6);
-    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(203,213,225,0.6); }
     .card-header h2 { font-size: 17.5px; color: var(--navy-900); display: flex; align-items: center; gap: 8px; }
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .info-item {
       padding: 12px 14px; background: rgba(255,255,255,0.78); border-radius: 12px;
-      border-left: 3px solid var(--orange-500); font-size: 14px;
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+      border-left: 3px solid var(--orange-500); font-size: 14px; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
     }
     .info-item-actions { display: flex; gap: 4px; flex-shrink: 0; }
 
     .guide-video-card { margin-bottom: 24px; }
-    .canvas-player-wrap {
-      position: relative; width: 100%; background: #051120; border-radius: 16px;
-      overflow: hidden; border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--shadow-md);
-    }
+    .canvas-player-wrap { position: relative; width: 100%; background: #051120; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--shadow-md); }
     .canvas-player-wrap canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
     .player-controls { background: rgba(5,17,32,0.94); color: #fff; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
     .player-bar-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .player-progress {
-      flex: 1; min-width: 150px; height: 8px; background: rgba(255,255,255,0.18);
-      border-radius: 999px; cursor: pointer; position: relative; overflow: hidden;
-    }
+    .player-progress { flex: 1; min-width: 150px; height: 8px; background: rgba(255,255,255,0.18); border-radius: 999px; cursor: pointer; position: relative; overflow: hidden; }
     .player-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f97316, #fbbf24); border-radius: 999px; transition: width 0.08s linear; }
     .player-time { font-size: 12.5px; font-weight: 700; color: #cbd5e1; font-variant-numeric: tabular-nums; }
     .chapter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
@@ -336,51 +401,29 @@
     .chapter-btn:hover { background: rgba(255,255,255,0.2); }
     .chapter-btn.active { background: var(--orange-500); border-color: var(--orange-500); color: #fff; }
     .video-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; margin-bottom: 24px; }
-    .video-item-card {
-      background: var(--glass-card); backdrop-filter: blur(14px); border-radius: var(--radius);
-      border: 1px solid var(--glass-border); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
-    }
+    .video-item-card { background: var(--glass-card); backdrop-filter: blur(14px); border-radius: var(--radius); border: 1px solid var(--glass-border); overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
     .video-frame-box { width: 100%; aspect-ratio: 16 / 9; background: #07162a; position: relative; }
     .video-frame-box iframe, .video-frame-box video { width: 100%; height: 100%; border: none; display: block; object-fit: cover; }
     .video-item-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .step-badge-num {
-      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
-      border-radius: 8px; background: var(--navy-800); color: #fff; font-size: 12.5px; font-weight: 800; flex-shrink: 0; margin-top: 1px;
-    }
+    .step-badge-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 8px; background: var(--navy-800); color: #fff; font-size: 12.5px; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
     .step-badge-num.orange { background: var(--orange-600); }
-    .link-share-box {
-      display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.92);
-      border: 1px solid var(--slate-200); padding: 8px 10px; border-radius: 12px; margin-bottom: 14px; flex-wrap: wrap;
-    }
+    .link-share-box { display: flex; gap: 8px; align-items: center; background: rgba(255,255,255,0.92); border: 1px solid var(--slate-200); padding: 8px 10px; border-radius: 12px; margin-bottom: 14px; flex-wrap: wrap; }
     .link-share-url { flex: 1; min-width: 160px; font-size: 12.5px; color: var(--navy-900); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     .form-group { margin-bottom: 14px; }
     .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--navy-900); }
-    .form-control {
-      width: 100%; padding: 10px 13px; border: 1px solid var(--slate-200); border-radius: 10px;
-      font-size: 14px; font-family: inherit; background: var(--slate-50); transition: 0.15s;
-    }
-    .form-control:focus { outline: none; background: #fff; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgba(26,71,122,0.12); }
+    .form-control { width: 100%; padding: 10px 13px; border: 1px solid var(--slate-200); border-radius: 10px; font-size: 14px; font-family: inherit; background: var(--slate-50); transition: 0.15s; }
     textarea.form-control { min-height: 105px; resize: vertical; }
+    .form-control:focus { outline: none; background: #fff; border-color: var(--navy-700); box-shadow: 0 0 0 3px rgba(26,71,122,0.12); }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(5,17,32,0.68); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200;
-    }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(5,17,32,0.68); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 200; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: rgba(255,255,255,0.98); border-radius: 20px; max-width: 600px; width: 100%;
-      max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg);
-      animation: modalPop 0.22s cubic-bezier(0.22,1,0.36,1);
-    }
+    .modal { background: rgba(255,255,255,0.98); border-radius: 20px; max-width: 600px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; box-shadow: var(--shadow-lg); animation: modalPop 0.22s cubic-bezier(0.22,1,0.36,1); }
     .modal.modal-sm { max-width: 440px; }
     @keyframes modalPop { from { opacity: 0; transform: scale(0.94) translateY(10px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--slate-100); }
     .modal-header h3 { font-size: 17px; color: var(--navy-900); }
-    .modal-close {
-      background: var(--slate-100); border: none; width: 34px; height: 34px; border-radius: 10px;
-      font-size: 20px; color: var(--slate-700); cursor: pointer; display: flex; align-items: center; justify-content: center;
-    }
+    .modal-close { background: var(--slate-100); border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 20px; color: var(--slate-700); cursor: pointer; display: flex; align-items: center; justify-content: center; }
     .modal-close:hover { background: var(--slate-200); }
     .img-preview { max-width: 100%; max-height: 220px; border-radius: 12px; margin-top: 10px; display: none; object-fit: cover; }
     .pin-input { text-align: center; font-size: 26px; font-weight: 800; letter-spacing: 10px; padding: 14px; }
@@ -398,14 +441,8 @@
     .rep-status.pending { background: var(--amber-50); color: var(--amber-600); }
     .rep-status.done { background: var(--emerald-50); color: var(--emerald-600); }
     .rep-status.alert { background: var(--red-50); color: var(--red-600); }
-    .empty-state {
-      grid-column: 1 / -1; text-align: center; padding: 44px 20px; background: var(--glass-card);
-      backdrop-filter: blur(12px); border-radius: var(--radius); border: 1px dashed var(--slate-300); color: var(--slate-500);
-    }
-    footer {
-      background: rgba(5,17,32,0.88); backdrop-filter: blur(14px); color: var(--slate-300);
-      margin-top: 48px; padding: 26px 24px; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.1);
-    }
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 44px 20px; background: var(--glass-card); backdrop-filter: blur(12px); border-radius: var(--radius); border: 1px dashed var(--slate-300); color: var(--slate-500); }
+    footer { background: rgba(5,17,32,0.88); backdrop-filter: blur(14px); color: var(--slate-300); margin-top: 48px; padding: 26px 24px; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.1); }
     .footer-inner { max-width: 1260px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
     .dev-credit { margin-top: 6px; font-size: 12.5px; color: #94a3b8; }
     .dev-credit strong { color: #fde047; font-weight: 700; }
@@ -413,16 +450,20 @@
       .brand-title h1 { font-size: 16px; }
       .posts-grid, .staff-grid, .soums-grid, .video-grid { grid-template-columns: 1fr; }
       .header-inner, .nav-inner, main { padding-left: 14px; padding-right: 14px; }
+      .xmas-cd-box { min-width: 58px; padding: 7px 9px; }
+      .xmas-cd-num { font-size: 19px; }
     }
   </style>
 </head>
-<body>
+<body class="xmas-mode">
   <div class="bg-layer" id="bgLayer"></div>
   <div class="bg-overlay"></div>
+  <canvas id="snowCanvas"></canvas>
 
   <div class="alert-bar">
     <span class="alert-badge"><span class="live-dot"></span> Шуурхай сэрэмжлүүлэг</span>
     <span id="topAlertText"></span>
+    <span class="xmas-greeting-pill">🎄 Шинэ жилийн баярын мэнд хүргэе!</span>
     <button class="btn btn-glass btn-xs admin-only" onclick="openEditAlertModal()">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
       Засах
@@ -432,22 +473,29 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e4d8c"/><stop offset="55%" stop-color="#0a2342"/><stop offset="100%" stop-color="#051120"/></linearGradient>
-            <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
-            <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,0.05)" stroke="url(#crestGold)" stroke-width="1.5" stroke-dasharray="4 3"/>
-          <path d="M60 10 L102 24 V56 C102 82 82 100 60 110 C38 100 18 82 18 56 V24 Z" fill="url(#crestBg)" stroke="url(#crestGold)" stroke-width="3.5" stroke-linejoin="round"/>
-          <path d="M60 16 L96 28 V55 C96 77 79 93 60 102 C41 93 24 77 24 55 V28 Z" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
-          <polygon points="60,20 62.6,26.2 69.2,26.8 64.2,31.2 65.7,37.8 60,34.3 54.3,37.8 55.8,31.2 50.8,26.8 57.4,26.2" fill="url(#crestGold)"/>
-          <path d="M27 73 L45 49 L56 61 L67 45 L93 73 Z" fill="rgba(255,255,255,0.13)"/>
-          <polygon points="60,39 80,74 40,74" fill="rgba(249,115,22,0.14)" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"/>
-          <path d="M60 47 C64 54 67.5 58.5 65 65 C63.5 68 61.5 70 60 70 C58.5 70 56.5 68 55 65 C52.5 58.5 56 54 60 47 Z" fill="url(#flameGrad)"/>
-          <path d="M33 79 Q46.5 74 60 79 T87 79" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
-          <text x="60" y="93" text-anchor="middle" fill="#fde047" font-size="8.2" font-weight="800" letter-spacing="1.3">БҮРЭГХАНГАЙ</text>
-        </svg>
+        <div class="brand-logo-wrap">
+          <svg class="xmas-hat" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M10 42 C14 18, 34 8, 52 22 C44 26, 40 34, 42 42 Z" fill="#dc2626" stroke="#991b1b" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 41 C22 36, 36 37, 45 43 C47 45, 45 50, 40 50 C29 48, 18 47, 11 49 C7 49, 7 43, 12 41 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+            <circle cx="53" cy="23" r="6" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+          </svg>
+          <svg class="brand-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="crestBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1e4d8c"/><stop offset="55%" stop-color="#0a2342"/><stop offset="100%" stop-color="#051120"/></linearGradient>
+              <linearGradient id="crestGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ea580c"/></linearGradient>
+              <linearGradient id="flameGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="rgba(255,255,255,0.05)" stroke="url(#crestGold)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M60 10 L102 24 V56 C102 82 82 100 60 110 C38 100 18 82 18 56 V24 Z" fill="url(#crestBg)" stroke="url(#crestGold)" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M60 16 L96 28 V55 C96 77 79 93 60 102 C41 93 24 77 24 55 V28 Z" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2"/>
+            <polygon points="60,20 62.6,26.2 69.2,26.8 64.2,31.2 65.7,37.8 60,34.3 54.3,37.8 55.8,31.2 50.8,26.8 57.4,26.2" fill="url(#crestGold)"/>
+            <path d="M27 73 L45 49 L56 61 L67 45 L93 73 Z" fill="rgba(255,255,255,0.13)"/>
+            <polygon points="60,39 80,74 40,74" fill="rgba(249,115,22,0.14)" stroke="#f97316" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M60 47 C64 54 67.5 58.5 65 65 C63.5 68 61.5 70 60 70 C58.5 70 56.5 68 55 65 C52.5 58.5 56 54 60 47 Z" fill="url(#flameGrad)"/>
+            <path d="M33 79 Q46.5 74 60 79 T87 79" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
+            <text x="60" y="93" text-anchor="middle" fill="#fde047" font-size="8.2" font-weight="800" letter-spacing="1.3">БҮРЭГХАНГАЙ</text>
+          </svg>
+        </div>
         <div class="brand-title">
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
             <h1 id="siteTitleDisplay"></h1>
@@ -463,6 +511,9 @@
           <span>Шуурхай:</span>
           <strong id="headerHotlineDisplay"></strong>
         </div>
+        <button id="xmasToggleBtn" class="btn btn-glass btn-xmas-active" onclick="toggleXmasMode()" title="Цас, тоолуур болон Шинэ жилийн чимэглэлийг асаах/унтраах">
+          ❄️ Шинэ жил: Асаалттай
+        </button>
         <button class="btn btn-primary" onclick="openPostModal()">
           <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
           Шинэ пост оруулах
@@ -484,6 +535,11 @@
           Түгжих
         </button>
       </div>
+    </div>
+
+    <div class="xmas-garland" aria-hidden="true">
+      <div class="xmas-wire"></div>
+      <div class="xmas-bulbs" id="xmasBulbs"></div>
     </div>
   </header>
 
@@ -508,7 +564,7 @@
         </button>
         <button class="nav-tab" data-tab="sumInfo" onclick="switchTab('sumInfo', this)">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-          Сумын мэдээлэл
+          Сумын танилцуулга
         </button>
         <button class="nav-tab" data-tab="report" onclick="switchTab('report', this)">
           <svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -524,6 +580,22 @@
   </nav>
 
   <main>
+    <div class="xmas-countdown-bar" id="xmasCountdownBar">
+      <div class="xmas-cd-left">
+        <div class="xmas-cd-icon" id="xmasCdIcon">🎆</div>
+        <div>
+          <div class="xmas-cd-title" id="xmasCdTitle">Шинэ он гарахад үлдсэн хугацаа</div>
+          <div class="xmas-cd-sub" id="xmasCdSub">Бүрэгхангай сумын нийт иргэддээ ирж буй шинэ оны мэнд хүргэе!</div>
+        </div>
+      </div>
+      <div class="xmas-cd-boxes" id="xmasCdBoxes">
+        <div class="xmas-cd-box"><span class="xmas-cd-num" id="cdDays">00</span><span class="xmas-cd-lbl">Өдөр</span></div>
+        <div class="xmas-cd-box"><span class="xmas-cd-num" id="cdHours">00</span><span class="xmas-cd-lbl">Цаг</span></div>
+        <div class="xmas-cd-box"><span class="xmas-cd-num" id="cdMins">00</span><span class="xmas-cd-lbl">Минут</span></div>
+        <div class="xmas-cd-box sec"><span class="xmas-cd-num" id="cdSecs">00</span><span class="xmas-cd-lbl">Секунд</span></div>
+      </div>
+    </div>
+
     <section id="tab-news" class="tab-panel active">
       <div class="emergency-grid" id="emergencyGrid"></div>
       <div class="toolbar">
@@ -633,6 +705,7 @@
     </section>
 
     <section id="tab-sumInfo" class="tab-panel">
+      <div id="sumIntroContainer"></div>
       <div class="two-col" id="sumInfoContainer"></div>
     </section>
 
@@ -730,9 +803,7 @@
 
       <div class="two-col">
         <div class="card">
-          <div class="card-header">
-            <h2>Сайт руу хэрхэн орох, утсанд хадгалах вэ?</h2>
-          </div>
+          <div class="card-header"><h2>Сайт руу хэрхэн орох, утсанд хадгалах вэ?</h2></div>
           <div class="link-share-box">
             <span class="link-share-url" id="siteUrlText"></span>
             <button class="btn btn-navy btn-xs" onclick="copySiteUrl()">Холбоос хуулах</button>
@@ -759,9 +830,7 @@
         </div>
 
         <div class="card">
-          <div class="card-header">
-            <h2>Онцгой байдал хэрхэн дуудах вэ?</h2>
-          </div>
+          <div class="card-header"><h2>Онцгой байдал хэрхэн дуудах вэ?</h2></div>
           <ul class="info-list">
             <li class="info-item" style="justify-content:flex-start; border-left-color:var(--red-600);">
               <span class="step-badge-num orange">1</span>
@@ -983,6 +1052,7 @@
   <script>
     const ADMIN_CODE = '1205';
     const STORAGE_KEY = 'buregkhangai_ob_portal_v6';
+    const XMAS_STORAGE_KEY = 'buregkhangai_xmas_mode';
     const TAB_ORDER = ['news', 'soums', 'staff', 'police', 'sumInfo', 'report', 'guide'];
 
     const DEFAULT_SCENIC_BG = 'data:image/svg+xml;utf8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#061224"/><stop offset="35%" stop-color="#0f2c52"/><stop offset="68%" stop-color="#2c4e78"/><stop offset="88%" stop-color="#b95a2a"/><stop offset="100%" stop-color="#e89242"/></linearGradient><radialGradient id="sunGlow" cx="62%" cy="62%" r="42%"><stop offset="0%" stop-color="#fde68a" stop-opacity="0.72"/><stop offset="40%" stop-color="#f97316" stop-opacity="0.32"/><stop offset="100%" stop-color="#f97316" stop-opacity="0"/></radialGradient><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243f66"/><stop offset="100%" stop-color="#142847"/></linearGradient><linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#152b4a"/><stop offset="100%" stop-color="#0c1c34"/></linearGradient><linearGradient id="m3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0b182e"/><stop offset="100%" stop-color="#050d1a"/></linearGradient><linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#1e4e79"/><stop offset="50%" stop-color="#3b82f6" stop-opacity="0.7"/><stop offset="100%" stop-color="#f59e0b" stop-opacity="0.5"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sky)"/><circle cx="992" cy="540" r="420" fill="url(#sunGlow)"/><path d="M0 560 L180 455 L340 505 L520 400 L690 475 L880 375 L1080 470 L1270 390 L1460 465 L1600 420 L1600 900 L0 900 Z" fill="url(#m1)" opacity="0.88"/><path d="M0 615 L140 535 L290 570 L460 465 L650 555 L820 450 L1020 535 L1210 470 L1400 545 L1600 495 L1600 900 L0 900 Z" fill="url(#m2)"/><path d="M0 660 L210 595 L420 645 L680 575 L940 650 L1180 585 L1420 640 L1600 605 L1600 900 L0 900 Z" fill="url(#m3)"/><path d="M0 770 Q380 715 720 765 T1600 735 L1600 775 Q1160 825 720 795 T0 815 Z" fill="url(#river)" opacity="0.55"/><path d="M0 900 L0 740 L35 765 L65 710 L95 760 L130 705 L160 765 L195 730 L230 785 L270 740 L310 795 L1600 845 L1600 900 Z" fill="#030914"/></svg>`);
@@ -1009,7 +1079,10 @@
       shieldX: `<svg class="ico" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m14.5 9-5 5"/><path d="m9.5 9 5 5"/></svg>`,
       lock: `<svg class="ico" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
       globe: `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>`,
-      tag: `<svg class="ico" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/></svg>`
+      tag: `<svg class="ico" viewBox="0 0 24 24"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/></svg>`,
+      compass: `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      users: `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      calendar: `<svg class="ico" style="width:24px;height:24px;" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>`
     };
 
     const CATEGORIES = {
@@ -1044,6 +1117,21 @@
       staffSectionDesc: 'Бүрэгхангай сумын гамшгаас хамгаалах, авран туслах бүрэлдэхүүний танилцуулга',
       policeTitle: 'Бүрэгхангай сумын Цагдаагийн тасаг (Хэсэг)',
       policeSubtitle: 'Гэмт хэрэг, зөрчлөөс урьдчилан сэргийлэх, хэв журам хамгаалах тасгийн мэдээлэл ба хэргийн бүртгэл',
+      sumIntro: {
+        bannerTitle: 'Булган аймаг — Бүрэгхангай сумын танилцуулга',
+        bannerSubtitle: 'Дархан хайрханы өвөр • Орхон, Туул мөрний бэлчир • 100 гаруй жилийн түүхтэй Булган аймгийн ууган сум',
+        founded: '1923 он',
+        foundedSub: 'Шажин-Бүрэг уулын хошуу',
+        area: '3,497.9 км²',
+        areaSub: '349,792 га • Бэлчээр 282,109 га',
+        population: '~2,983 иргэн',
+        populationSub: '4 баг • 1,000+ өрх',
+        distance: 'УБ 265 • Булган 86 км',
+        distanceSub: 'Шуудангийн индекс: 63050',
+        overviewTitle: 'Бүрэгхангай сумын товч түүх ба ерөнхий танилцуулга',
+        overviewText: 'Булган аймгийн Бүрэгхангай сум нь анх 1923 онд Богд Хан уулын аймгийн Шажин-Бүрэг уулын хошуу нэртэйгээр Их дулаан, Баянхангай, Заамар гурван сумтайгаар байгуулагдаж, улмаар 1938 онд Булган аймаг байгуулагдахад тус аймагт харьяалагдсан ууган сумдын нэг юм.\n\nСумын төв нь Улаанбаатар хотоос баруун хойш 265 км (үүнээс 205 км нь хатуу хучилттай зам), аймгийн төв Булган хотоос зүүн урагш 86 км зайд Дархан хайрханы өвөрт, Шивэртийн голын хөвөөнд оршдог. Хойд болон зүүн урд хэсгээрээ өөрийн аймгийн Орхон, Хишиг-Өндөр, Дашинчилэн сумдтай, мөн Орхон аймаг болон Төв аймгийн Заамар сумтай хиллэдэг.\n\nБүрэгийн нуруу, Дархан, Баянхангай, Шувуут, Их дулаан, Бага дулаан зэрэг үзэсгэлэнт уул нуруудтай бөгөөд Орхон, Туул гэсэн томоохон мөрөн болон Шивэрт, Ангирт, Бичигт, Шувуут, Хужирт зэрэг 30 шахам гол горхи, булаг шанд, Дэлгэржаргалант, Ум, Хадат булгийн рашаанууд урсдаг мал аж ахуй, газар тариалан хосолсон нутаг юм.',
+        bags: ['1-р баг: Бумбат', '2-р баг: Цахт', '3-р баг: Дэрст', '4-р баг: Дархан (Сумын төв)']
+      },
       emergencyCards: [
         { id: 'c1', label: 'Булган аймгийн ОБГ (Гал, Аврах)', number: '7034-101', type: 'fire' },
         { id: 'c2', label: 'Булган аймгийн Цагдаагийн газар', number: '7034-102', type: 'police' },
@@ -1096,12 +1184,30 @@
       ],
       sumSections: [
         {
-          id: 'sec_geo', title: 'Бүрэгхангай сумын газарзүй, онцлог',
+          id: 'sec_geo', title: 'Бүрэгхангай сумын газарзүй, байгаль, ус зүй',
           items: [
-            { id: 'i1', label: 'Байршил', text: 'Булган аймгийн төвөөс зүүн урагш 86 км, Улаанбаатар хотоос 265 км зайд Дархан хайрханы өвөрт сумын төв нь оршдог.' },
-            { id: 'i2', label: 'Гол мөрөн', text: 'Орхон, Туул зэрэг томоохон гол мөрөн болон Шивэрт, Ангирт, Бичигт, Шувуут зэрэг 30 гаруй гол горхитой тул үер, усны аюулаас онцгой сэрэмжлэх шаардлагатай.' },
-            { id: 'i3', label: 'Ой, хээрийн бүс', text: 'Бүрэгийн нуруу, Дархан, Баянхангай, Их дулаан уулс болон бэлчээрийн өргөн нутагтай тул хуурайшилтын үед ой хээрийн түймрээс урьдчилан сэргийлнэ.' },
-            { id: 'i4', label: 'Хил залгаа нутаг', text: 'Аймгийн сумдаас гадна Орхон аймаг, Төв аймгийн Заамар сумтай хиллэдэг.' }
+            { id: 'i1', label: 'Байршил & Зай', text: 'Булган аймгийн төвөөс зүүн урагш 86 км, Улаанбаатар хотоос баруун хойш 265 км зайд Дархан хайрханы өвөр, Шивэртийн голын хөвөөнд сумын төв нь оршдог.' },
+            { id: 'i2', label: 'Гол мөрөн, рашаан', text: 'Орхон, Туул зэрэг томоохон гол мөрөн, Шивэрт, Ангирт, Бичигт, Шувуут, Хужирт зэрэг 30 шахам гол горхи, Дэлгэржаргалант, Ум, Хадат булгийн рашаануудтай.' },
+            { id: 'i3', label: 'Уул нурууд, ой хээр', text: 'Бүрэгийн нуруу, Дархан хайрхан, Баянхангай, Их дулаан, Бага дулаан, Шар хадны нуруу зэрэг уулстай тул хуурайшилтын үед ой хээрийн түймрээс онцгой сэргийлнэ.' },
+            { id: 'i4', label: 'Хил залгаа нутаг', text: 'Булган аймгийн Дашинчилэн, Хишиг-Өндөр, Орхон сумд болон Орхон аймаг, Төв аймгийн Заамар сумтай хиллэдэг.' }
+          ]
+        },
+        {
+          id: 'sec_culture', title: 'Түүх, соёлын дурсгал ба Алдартнууд',
+          items: [
+            { id: 'c1', label: 'Түүхэн үүсэл (1923)', text: 'Анх 1923 онд Богд Хан уулын аймгийн Шажин-Бүрэг уулын хошуу нэртэйгээр байгуулагдсан бөгөөд 1938 онд Булган аймагт харьяалагдсан ууган сумдын нэг юм.' },
+            { id: 'c2', label: 'Бичигтийн хадны сүг зураг', text: 'Бичигтийн голын хөндийд хүрлийн болон эртний үеийн ан гөрөө, мал сүрэг, хүмүүсийн дүрс бүхий томоохон хадны сүг зураг, Бичигтийн хадан хошууны эртний бийрэн бичээс оршдог.' },
+            { id: 'c3', label: 'Байгалийн өвөрмөц тогтоц', text: 'Хавиргагүй хайлааст, Бодь мод, Ногоон морьт, Тахилгат хошууны 6 овоо зэрэг нутгийн шүтээн, үзэсгэлэнт газруудтай.' },
+            { id: 'c4', label: 'Нутгийн алдартнууд', text: 'Монгол Улсын баатар Л.Дандар (сумын төвд дурсгалын хөшөөтэй), Улсын заан Д.Баасандорж нарын төрсөн өлгий нутаг.' }
+          ]
+        },
+        {
+          id: 'sec_infra', title: 'Засаг захиргаа, ХАА & Дэд бүтэц',
+          items: [
+            { id: 'f1', label: 'Засаг захиргааны 4 баг', text: '1-р баг Бумбат, 2-р баг Цахт, 3-р баг Дэрст, 4-р баг Дархан (сумын төв) гэсэн 4 багийн бүтэцтэй. Шуудангийн индекс: 63050.' },
+            { id: 'f2', label: 'Газар эдэлбэр (349,792 га)', text: 'Бэлчээрийн талбай 282,109 га, хадлангийн талбай 10,564 га, тариалангийн талбай 4,361 га эзэлдэг бөгөөд мал аж ахуй, газар тариалан хослон хөгжсөн.' },
+            { id: 'f3', label: 'Авто зам & Холбоо', text: 'Улаанбаатар хот хүртэл 205 км хатуу хучилттай авто замтай. Төвийн эрчим хүчний нэгдсэн сүлжээ болон Мобиком, Юнител, Жи-Мобайл сүлжээнд холбогдсон.' },
+            { id: 'f4', label: 'Нийгмийн байгууллагууд', text: 'Сумын ЗДТГ, Ерөнхий боловсролын сургууль, Хүүхдийн цэцэрлэг, Эрүүл мэндийн төв, Соёлын төв, Цагдаагийн хэсэг болон Онцгой комисс ажилладаг.' }
           ]
         },
         {
@@ -1114,8 +1220,9 @@
           ]
         }
       ],
+      sumSectionsMigratedV7: true,
       posts: [
-        { id: 'p1', title: 'Хүчтэй салхи, цасан шуурганы урьдчилсан сэрэмжлүүлэг', category: 'weather', author: 'Бүрэгхангай сумын Онцгой комисс', content: 'Булган аймгийн Бүрэгхангай сумын нутгаар салхины хурд секундэд 16-20 метр хүрч, цасан шуурга шуурах төлөвтэй байна.\n\nИргэд, малчид онцын шаардлагагүй бол холын замд гарахгүй байх, малаа ойр бэлчээрт хариулах, бага насны хүүхдийг хараа хяналттай байлгахыг анхааруулж байна. Дуудлага мэдээллийг 8094-6737 болон 7034-101 дугаараар өгнө үү.', image: '', pinned: true, createdAt: new Date().toISOString() },
+        { id: 'p1', title: 'Хүчтэй салхи, цасан шуурганы урьдчилан сэрэмжлүүлэг', category: 'weather', author: 'Бүрэгхангай сумын Онцгой комисс', content: 'Булган аймгийн Бүрэгхангай сумын нутгаар салхины хурд секундэд 16-20 метр хүрч, цасан шуурга шуурах төлөвтэй байна.\n\nИргэд, малчид онцын шаардлагагүй бол холын замд гарахгүй байх, малаа ойр бэлчээрт хариулах, бага насны хүүхдийг хараа хяналттай байлгахыг анхааруулж байна. Дуудлага мэдээллийг 8094-6737 болон 7034-101 дугаараар өгнө үү.', image: '', pinned: true, createdAt: new Date().toISOString() },
         { id: 'p2', title: 'Өвөлжилт, хаваржилтын бэлтгэл ажлыг шалгалаа', category: 'winter', author: 'Сумын ЗДТГ & Онцгой комисс', content: 'Бүрэгхангай сумын өвөлжилтийн бэлэн байдлыг хангах хүрээнд багуудын өвс тэжээлийн нөөц, малчдын өвөлжөө бууц, туулах чадвар сайтай автотехникийн бэлэн байдалд үзлэг шалгалт хийж, заавар зөвлөгөө өглөө.', image: '', pinned: false, createdAt: new Date(Date.now() - 86400000).toISOString() }
       ],
       guideVideos: [],
@@ -1126,6 +1233,123 @@
     let currentFilter = 'all', currentCaseFilter = 'all', currentSoumFilter = 'all';
     let postImageData = '', staffImageData = '', videoObjectUrls = {};
 
+    const XmasCountdown = {
+      timer: null,
+      init() {
+        this.update();
+        if (this.timer) clearInterval(this.timer);
+        this.timer = setInterval(() => this.update(), 1000);
+      },
+      update() {
+        const titleEl = document.getElementById('xmasCdTitle'), subEl = document.getElementById('xmasCdSub');
+        const iconEl = document.getElementById('xmasCdIcon'), boxesEl = document.getElementById('xmasCdBoxes');
+        if (!titleEl) return;
+        const now = new Date();
+        if (now.getMonth() === 0 && now.getDate() === 1) {
+          iconEl.textContent = '🎉';
+          titleEl.textContent = `${now.getFullYear()} ОН ГАРЛАА! ШИНЭ ЖИЛИЙН МЭНД ХҮРГЭЕ!`;
+          subEl.textContent = 'Булган аймаг, Бүрэгхангай сумын нийт иргэддээ эрүүл энх, аз жаргал, амжилт бүтээлийг хүсье!';
+          boxesEl.style.display = 'none';
+          return;
+        }
+        boxesEl.style.display = 'flex';
+        iconEl.textContent = '🎆';
+        const targetYear = now.getFullYear() + 1;
+        const diff = Math.max(0, new Date(targetYear, 0, 1, 0, 0, 0, 0).getTime() - now.getTime());
+        const days = Math.floor(diff / 86400000), hours = Math.floor((diff % 86400000) / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000), secs = Math.floor((diff % 60000) / 1000);
+        const pad = n => String(n).padStart(2, '0');
+        titleEl.textContent = `${targetYear} он гарахад үлдсэн хугацаа`;
+        subEl.textContent = `${targetYear} оны 1-р сарын 1 хүртэл (${days} хоног үлдлээ)`;
+        document.getElementById('cdDays').textContent = pad(days);
+        document.getElementById('cdHours').textContent = pad(hours);
+        document.getElementById('cdMins').textContent = pad(mins);
+        document.getElementById('cdSecs').textContent = pad(secs);
+      }
+    };
+
+    const XmasEffect = {
+      active: true, flakes: [], rafId: null, canvas: null, ctx: null,
+      init() {
+        this.buildGarland();
+        this.canvas = document.getElementById('snowCanvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+        const saved = localStorage.getItem(XMAS_STORAGE_KEY);
+        this.active = saved === null ? true : saved === '1';
+        this.apply();
+      },
+      buildGarland() {
+        const wrap = document.getElementById('xmasBulbs');
+        if (!wrap) return;
+        const count = window.innerWidth < 640 ? 18 : 34;
+        wrap.innerHTML = Array.from({ length: count }, () => '<span class="xmas-bulb"></span>').join('');
+      },
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth; this.canvas.height = window.innerHeight;
+        const target = Math.min(110, Math.max(45, Math.floor(window.innerWidth / 15)));
+        while (this.flakes.length < target) this.flakes.push(this.createFlake(true));
+        if (this.flakes.length > target) this.flakes.length = target;
+      },
+      createFlake(randomY = false) {
+        const r = 1.4 + Math.random() * 3.4;
+        return {
+          x: Math.random() * (this.canvas ? this.canvas.width : window.innerWidth),
+          y: randomY ? Math.random() * (this.canvas ? this.canvas.height : window.innerHeight) : -12,
+          r, speedY: 0.55 + (r * 0.32) + Math.random() * 0.45, drift: (Math.random() - 0.5) * 0.45,
+          phase: Math.random() * Math.PI * 2, alpha: 0.35 + Math.random() * 0.58, crystal: Math.random() > 0.84
+        };
+      },
+      apply() {
+        document.body.classList.toggle('xmas-mode', this.active);
+        const btn = document.getElementById('xmasToggleBtn');
+        if (btn) {
+          btn.classList.toggle('btn-xmas-active', this.active);
+          btn.textContent = this.active ? '❄️ Шинэ жил: Асаалттай' : '❄️ Шинэ жил: Унтарсан';
+        }
+        if (this.active) this.start(); else this.stop();
+      },
+      start() {
+        if (this.rafId) return;
+        const tick = () => {
+          if (!this.active) { this.rafId = null; return; }
+          const ctx = this.ctx, W = this.canvas.width, H = this.canvas.height;
+          ctx.clearRect(0, 0, W, H);
+          for (let i = 0; i < this.flakes.length; i++) {
+            const f = this.flakes[i];
+            f.phase += 0.015; f.y += f.speedY; f.x += f.drift + Math.sin(f.phase) * 0.45;
+            if (f.y > H + 12) { this.flakes[i] = this.createFlake(false); continue; }
+            if (f.x > W + 10) f.x = -10; if (f.x < -10) f.x = W + 10;
+            ctx.save(); ctx.globalAlpha = f.alpha;
+            if (f.crystal && f.r > 2.6) {
+              ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1.1; ctx.translate(f.x, f.y);
+              for (let a = 0; a < 3; a++) { ctx.rotate(Math.PI / 3); ctx.beginPath(); ctx.moveTo(-f.r * 1.4, 0); ctx.lineTo(f.r * 1.4, 0); ctx.stroke(); }
+            } else {
+              const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+              g.addColorStop(0, 'rgba(255,255,255,0.98)'); g.addColorStop(1, 'rgba(224,242,254,0)');
+              ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          }
+          this.rafId = requestAnimationFrame(tick);
+        };
+        this.rafId = requestAnimationFrame(tick);
+      },
+      stop() {
+        if (this.rafId) { cancelAnimationFrame(this.rafId); this.rafId = null; }
+        if (this.ctx && this.canvas) this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+      }
+    };
+
+    function toggleXmasMode() {
+      XmasEffect.active = !XmasEffect.active;
+      localStorage.setItem(XMAS_STORAGE_KEY, XmasEffect.active ? '1' : '0');
+      XmasEffect.apply();
+      showToast(XmasEffect.active ? '❄️ Шинэ жилийн цас, тоолуур аслаа!' : 'Шинэ жилийн чимэглэлийг унтраалаа.');
+    }
+
     const VideoDB = {
       dbName: 'buregkhangai_videos_db', storeName: 'videos',
       open() {
@@ -1133,22 +1357,12 @@
           if (!window.indexedDB) return reject(new Error('No IndexedDB'));
           const req = indexedDB.open(this.dbName, 1);
           req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(this.storeName)) req.result.createObjectStore(this.storeName); };
-          req.onsuccess = () => resolve(req.result);
-          req.onerror = () => reject(req.error);
+          req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
         });
       },
-      async put(id, blob) {
-        const db = await this.open();
-        return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readwrite'); tx.objectStore(this.storeName).put(blob, id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
-      },
-      async get(id) {
-        const db = await this.open();
-        return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readonly'); const r = tx.objectStore(this.storeName).get(id); r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error); });
-      },
-      async del(id) {
-        const db = await this.open();
-        return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readwrite'); tx.objectStore(this.storeName).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); });
-      }
+      async put(id, blob) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readwrite'); tx.objectStore(this.storeName).put(blob, id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); },
+      async get(id) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readonly'); const r = tx.objectStore(this.storeName).get(id); r.onsuccess = () => res(r.result || null); r.onerror = () => rej(r.error); }); },
+      async del(id) { const db = await this.open(); return new Promise((res, rej) => { const tx = db.transaction(this.storeName, 'readwrite'); tx.objectStore(this.storeName).delete(id); tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error); }); }
     };
 
     const GuidePlayer = {
@@ -1171,11 +1385,7 @@
       pause() { this.playing = false; if (this.rafId) cancelAnimationFrame(this.rafId); this.draw(); this.updateUI(); },
       restart() { this.currentTime = 0; this.play(); },
       jumpChapter(i) { this.currentTime = this.chapters[i].start + 0.05; this.play(); },
-      seekByClick(e) {
-        const r = e.currentTarget.getBoundingClientRect();
-        this.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * this.duration;
-        this.draw(); this.updateUI();
-      },
+      seekByClick(e) { const r = e.currentTarget.getBoundingClientRect(); this.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * this.duration; this.draw(); this.updateUI(); },
       updateUI() {
         const btn = document.getElementById('guidePlayBtn'), fill = document.getElementById('guideProgressFill'), tm = document.getElementById('guideTimeLabel');
         if (!btn) return;
@@ -1188,14 +1398,11 @@
         document.querySelectorAll('#guideChapters .chapter-btn').forEach((b, i) => b.classList.toggle('active', i === activeIdx));
       },
       rr(ctx, x, y, w, h, r, fill, stroke) {
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
-        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+        ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
       },
       draw() {
-        const c = document.getElementById('guideVideoCanvas');
-        if (!c) return;
+        const c = document.getElementById('guideVideoCanvas'); if (!c) return;
         const ctx = c.getContext('2d'), W = c.width, H = c.height, t = this.currentTime;
         const scene = Math.min(3, Math.floor(t / 8)), st = (t - scene * 8) / 8;
         const g = ctx.createLinearGradient(0, 0, W, H);
@@ -1206,15 +1413,12 @@
         ctx.fillStyle = '#fde047'; ctx.font = '700 15px Inter, sans-serif';
         ctx.fillText('БУЛГАН АЙМАГ • БҮРЭГХАНГАЙ СУМЫН ОНЦГОЙ БАЙДЛЫН ВИДЕО ЗААВАР', 34, 38);
         this.rr(ctx, W - 168, 16, 134, 30, 15, 'rgba(249,115,22,0.9)', null);
-        ctx.fillStyle = '#fff'; ctx.font = '700 13px Inter, sans-serif';
-        ctx.fillText(`Хэсэг ${scene + 1} / 4`, W - 134, 36);
-
+        ctx.fillStyle = '#fff'; ctx.font = '700 13px Inter, sans-serif'; ctx.fillText(`Хэсэг ${scene + 1} / 4`, W - 134, 36);
         const px = 64, py = 92, pw = 250, ph = 408, rx = 352, ry = 104, rw = 556, rh = 384;
         this.rr(ctx, px, py, pw, ph, 28, '#0b1526', '#60a5fa');
         this.rr(ctx, px + 12, py + 16, pw - 24, ph - 32, 18, '#f8fafc', null);
         this.rr(ctx, px + 92, py + 22, 66, 8, 4, '#cbd5e1', null);
         this.rr(ctx, rx, ry, rw, rh, 22, 'rgba(255,255,255,0.07)', 'rgba(255,255,255,0.16)');
-
         const scenes = [
           {
             title: '1. Сайт руу орох ба хадгалах', color: '#fb923c',
@@ -1227,8 +1431,7 @@
               ctx.fillStyle = '#cbd5e1'; ctx.font = '600 10px Inter, sans-serif'; ctx.fillText('Шуурхай: 7034-101 / 105', px + 38, py + 144);
               this.rr(ctx, px + 24, py + 190, pw - 48, 120, 12, '#fff7ed', '#f97316');
               ctx.fillStyle = '#ea580c'; ctx.font = '800 12px Inter, sans-serif'; ctx.fillText('+ Дэлгэцэд хадгалах', px + 40, py + 230);
-              ctx.fillStyle = '#334155'; ctx.font = '600 11px Inter, sans-serif'; ctx.fillText('Chrome (⋮) → Add to Home', px + 40, py + 258);
-              ctx.fillText('Safari (↑) → Home Screen', px + 40, py + 280);
+              ctx.fillStyle = '#334155'; ctx.font = '600 11px Inter, sans-serif'; ctx.fillText('Chrome (⋮) → Add to Home', px + 40, py + 258); ctx.fillText('Safari (↑) → Home Screen', px + 40, py + 280);
             }
           },
           {
@@ -1254,8 +1457,7 @@
               ['1. Юу болсон?', '2. Ямар баг/газар?', '3. Хүн мал эрсдэл?', '4. Таны утас?'].forEach((it, i) => {
                 const ok = st * 4 > i;
                 this.rr(ctx, px + 24, py + 95 + i * 66, pw - 48, 52, 10, ok ? '#ecfdf5' : '#e2e8f0', ok ? '#059669' : null);
-                ctx.fillStyle = ok ? '#065f46' : '#64748b'; ctx.font = '700 13px Inter, sans-serif';
-                ctx.fillText((ok ? '✓ ' : '') + it, px + 38, py + 126 + i * 66);
+                ctx.fillStyle = ok ? '#065f46' : '#64748b'; ctx.font = '700 13px Inter, sans-serif'; ctx.fillText((ok ? '✓ ' : '') + it, px + 38, py + 126 + i * 66);
               });
             }
           },
@@ -1275,13 +1477,11 @@
             }
           }
         ];
-        const sc = scenes[scene];
-        sc.drawPhone();
+        const sc = scenes[scene]; sc.drawPhone();
         ctx.fillStyle = sc.color; ctx.font = '800 24px Inter, sans-serif'; ctx.fillText(sc.title, rx + 32, ry + 58);
         sc.lines.forEach((ln, idx) => {
           const a = Math.max(0.25, Math.min(1, (st * 4.5) - idx * 0.45));
-          ctx.fillStyle = `rgba(241,245,249,${a})`; ctx.font = '600 17.5px Inter, sans-serif';
-          ctx.fillText(ln, rx + 32, ry + 116 + idx * 48);
+          ctx.fillStyle = `rgba(241,245,249,${a})`; ctx.font = '600 17.5px Inter, sans-serif'; ctx.fillText(ln, rx + 32, ry + 116 + idx * 48);
         });
         if (!this.playing) {
           ctx.fillStyle = 'rgba(5,17,32,0.35)'; ctx.fillRect(0, 62, W, H - 62);
@@ -1296,23 +1496,28 @@
       const saved = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('buregkhangai_ob_portal_v5') || localStorage.getItem('buregkhangai_ob_portal_v4');
       if (saved) {
         try {
-          state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(saved) };
+          const parsed = JSON.parse(saved);
+          state = { ...structuredClone(DEFAULT_STATE), ...parsed };
           if (!Array.isArray(state.aimagSoums) || !state.aimagSoums.length) state.aimagSoums = structuredClone(DEFAULT_STATE.aimagSoums);
           if (!Array.isArray(state.aimagCentralCards) || !state.aimagCentralCards.length) state.aimagCentralCards = structuredClone(DEFAULT_STATE.aimagCentralCards);
           if (!Array.isArray(state.guideVideos)) state.guideVideos = [];
+          if (!state.sumIntro || !state.sumIntro.overviewText) state.sumIntro = structuredClone(DEFAULT_STATE.sumIntro);
+          if (!state.sumSectionsMigratedV7) {
+            const existingIds = new Set((state.sumSections || []).map(s => s.id));
+            DEFAULT_STATE.sumSections.forEach(defSec => { if (!existingIds.has(defSec.id)) state.sumSections.push(structuredClone(defSec)); });
+            state.sumSectionsMigratedV7 = true;
+          }
         } catch (e) { state = structuredClone(DEFAULT_STATE); }
       } else { state = structuredClone(DEFAULT_STATE); }
       saveState();
       if (sessionStorage.getItem('buregkhangai_admin') === '1') setAdminMode(true, false);
-      applyBackground(); renderFilterPills(); renderAll(); GuidePlayer.init();
+      applyBackground(); renderFilterPills(); renderAll(); GuidePlayer.init(); XmasEffect.init(); XmasCountdown.init();
       const activeBtn = document.querySelector('.nav-tab.active');
       if (activeBtn) requestAnimationFrame(() => updateNavIndicator(activeBtn));
       window.addEventListener('resize', () => { const b = document.querySelector('.nav-tab.active'); if (b) updateNavIndicator(b); });
     }
 
-    function applyBackground() {
-      document.getElementById('bgLayer').style.backgroundImage = `url("${state.customBgImage || DEFAULT_SCENIC_BG}")`;
-    }
+    function applyBackground() { document.getElementById('bgLayer').style.backgroundImage = `url("${state.customBgImage || DEFAULT_SCENIC_BG}")`; }
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
       catch (e) { showToast('Санах ой дүүрсэн байна! Хуучин зурагтай постоос устгана уу.'); return false; }
@@ -1329,20 +1534,15 @@
       document.getElementById('policeSubtitleDisplay').textContent = state.policeSubtitle;
       renderEmergencyCards(); renderAimagCentralCards(); renderSoums(); renderPoliceContacts();
       renderPosts(); renderStaff('ob'); renderStaff('police'); renderCaseFilterPills();
-      renderCases(); renderSumSections(); renderReports(); renderSiteShareUrl(); renderGuideVideos();
+      renderCases(); renderSumIntro(); renderSumSections(); renderReports(); renderSiteShareUrl(); renderGuideVideos();
     }
 
     function updateNavIndicator(btn) {
-      const ind = document.getElementById('navIndicator');
-      if (!ind || !btn) return;
+      const ind = document.getElementById('navIndicator'); if (!ind || !btn) return;
       ind.style.left = btn.offsetLeft + 'px'; ind.style.width = btn.offsetWidth + 'px';
       ind.classList.toggle('police-mode', btn.classList.contains('police-tab'));
     }
-    function goToTab(tabName) {
-      const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
-      if (btn) switchTab(tabName, btn);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function goToTab(tabName) { const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`); if (btn) switchTab(tabName, btn); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     function switchTab(tabName, btn) {
       const newIndex = TAB_ORDER.indexOf(tabName);
       if (newIndex === activeTabIndex && document.getElementById('tab-' + tabName).classList.contains('active')) return;
@@ -1350,8 +1550,7 @@
       activeTabIndex = newIndex;
       document.querySelectorAll('.tab-panel').forEach(el => el.classList.remove('active', 'enter-right', 'enter-left'));
       document.querySelectorAll('.nav-tab').forEach(el => el.classList.remove('active'));
-      const panel = document.getElementById('tab-' + tabName);
-      void panel.offsetWidth;
+      const panel = document.getElementById('tab-' + tabName); void panel.offsetWidth;
       panel.classList.add('active', dir); btn.classList.add('active');
       updateNavIndicator(btn); btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
@@ -1360,32 +1559,22 @@
     function renderSiteShareUrl() { const el = document.getElementById('siteUrlText'); if (el) el.textContent = getShareUrl(); }
     function copySiteUrl() {
       const url = getShareUrl();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('Сайтын холбоосыг хууллаа!')).catch(() => showToast('Холбоос: ' + url));
-      } else showToast('Холбоос: ' + url);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => showToast('Сайтын холбоосыг хууллаа!')).catch(() => showToast('Холбоос: ' + url));
+      else showToast('Холбоос: ' + url);
     }
     function openEditSiteUrlModal() {
-      openGenericModal('Сайтын хуваалцах холбоос засах', `<div class="form-group"><label>Вэб хаяг (URL)</label><input type="text" id="gSiteShareUrl" class="form-control" value="${escapeHTML(state.siteShareUrl || '')}" placeholder="https://buregkhangai-ob.mn" /></div>`, () => {
-        state.siteShareUrl = document.getElementById('gSiteShareUrl').value.trim();
-      });
+      openGenericModal('Сайтын хуваалцах холбоос засах', `<div class="form-group"><label>Вэб хаяг (URL)</label><input type="text" id="gSiteShareUrl" class="form-control" value="${escapeHTML(state.siteShareUrl || '')}" placeholder="https://buregkhangai-ob.mn" /></div>`, () => { state.siteShareUrl = document.getElementById('gSiteShareUrl').value.trim(); });
     }
-    function toEmbedUrl(url) {
-      const m = url ? url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/) : null;
-      return m ? `https://www.youtube.com/embed/${m[1]}` : '';
-    }
+    function toEmbedUrl(url) { const m = url ? url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/) : null; return m ? `https://www.youtube.com/embed/${m[1]}` : ''; }
     async function renderGuideVideos() {
-      const grid = document.getElementById('guideVideosGrid');
-      if (!grid) return;
+      const grid = document.getElementById('guideVideosGrid'); if (!grid) return;
       if (!state.guideVideos || !state.guideVideos.length) {
-        grid.innerHTML = `<div class="empty-state"><h3>Нэмэлт бичлэг хараахан нэмээгүй байна</h3><p>Админ эрхээр (1205) нэвтэрч YouTube холбоос эсвэл MP4 заавар бичлэг нэмэх боломжтой.</p></div>`;
-        return;
+        grid.innerHTML = `<div class="empty-state"><h3>Нэмэлт бичлэг хараахан нэмээгүй байна</h3><p>Админ эрхээр (1205) нэвтэрч YouTube холбоос эсвэл MP4 заавар бичлэг нэмэх боломжтой.</p></div>`; return;
       }
       const cards = await Promise.all(state.guideVideos.map(async v => {
         let player = '';
         if (v.sourceType === 'idb') {
-          if (!videoObjectUrls[v.id]) {
-            try { const b = await VideoDB.get(v.id); if (b) videoObjectUrls[v.id] = URL.createObjectURL(b); } catch (e) {}
-          }
+          if (!videoObjectUrls[v.id]) { try { const b = await VideoDB.get(v.id); if (b) videoObjectUrls[v.id] = URL.createObjectURL(b); } catch (e) {} }
           player = videoObjectUrls[v.id] ? `<video controls preload="metadata" src="${videoObjectUrls[v.id]}"></video>` : `<div style="color:#cbd5e1;padding:24px;text-align:center;font-size:13px;">Бичлэг энэ төхөөрөмжийн санд олдсонгүй.</div>`;
         } else {
           const emb = toEmbedUrl(v.url);
@@ -1399,41 +1588,23 @@
       if (!requireAdmin()) return;
       const v = id ? state.guideVideos.find(x => x.id === id) : null;
       document.getElementById('videoModalTitle').textContent = v ? 'Заавар бичлэг засах' : 'Шинэ заавар бичлэг нэмэх';
-      document.getElementById('editVideoId').value = v ? v.id : '';
-      document.getElementById('videoTitleInput').value = v ? v.title : '';
-      document.getElementById('videoDescInput').value = v ? v.desc : '';
-      document.getElementById('videoUrlInput').value = (v && v.sourceType !== 'idb') ? v.url : '';
-      document.getElementById('videoFileInput').value = '';
-      document.getElementById('videoModal').classList.add('open');
+      document.getElementById('editVideoId').value = v ? v.id : ''; document.getElementById('videoTitleInput').value = v ? v.title : '';
+      document.getElementById('videoDescInput').value = v ? v.desc : ''; document.getElementById('videoUrlInput').value = (v && v.sourceType !== 'idb') ? v.url : '';
+      document.getElementById('videoFileInput').value = ''; document.getElementById('videoModal').classList.add('open');
     }
     async function saveGuideVideo(e) {
-      e.preventDefault();
-      if (!requireAdmin()) return;
-      const id = document.getElementById('editVideoId').value;
-      const title = document.getElementById('videoTitleInput').value.trim();
-      const desc = document.getElementById('videoDescInput').value.trim();
-      const url = document.getElementById('videoUrlInput').value.trim();
+      e.preventDefault(); if (!requireAdmin()) return;
+      const id = document.getElementById('editVideoId').value, title = document.getElementById('videoTitleInput').value.trim();
+      const desc = document.getElementById('videoDescInput').value.trim(), url = document.getElementById('videoUrlInput').value.trim();
       const file = document.getElementById('videoFileInput').files[0];
       if (!id && !url && !file) { showToast('YouTube/MP4 холбоос эсвэл бичлэгийн файл сонгоно уу!'); return; }
-      const vidId = id || ('vid_' + Date.now());
-      let sourceType = url ? 'url' : 'idb';
+      const vidId = id || ('vid_' + Date.now()); let sourceType = url ? 'url' : 'idb';
       if (file) {
-        try {
-          await VideoDB.put(vidId, file);
-          if (videoObjectUrls[vidId]) URL.revokeObjectURL(videoObjectUrls[vidId]);
-          videoObjectUrls[vidId] = URL.createObjectURL(file);
-          sourceType = 'idb';
-        } catch (err) { showToast('Бичлэг хадгалахад алдаа гарлаа.'); return; }
-      } else if (id) {
-        const ex = state.guideVideos.find(x => x.id === id);
-        if (ex && !url && ex.sourceType === 'idb') sourceType = 'idb';
-      }
-      if (id) {
-        const idx = state.guideVideos.findIndex(x => x.id === id);
-        if (idx !== -1) state.guideVideos[idx] = { ...state.guideVideos[idx], title, desc, url: sourceType === 'url' ? url : '', sourceType };
-      } else {
-        state.guideVideos.unshift({ id: vidId, title, desc, url: sourceType === 'url' ? url : '', sourceType, createdAt: new Date().toISOString() });
-      }
+        try { await VideoDB.put(vidId, file); if (videoObjectUrls[vidId]) URL.revokeObjectURL(videoObjectUrls[vidId]); videoObjectUrls[vidId] = URL.createObjectURL(file); sourceType = 'idb'; }
+        catch (err) { showToast('Бичлэг хадгалахад алдаа гарлаа.'); return; }
+      } else if (id) { const ex = state.guideVideos.find(x => x.id === id); if (ex && !url && ex.sourceType === 'idb') sourceType = 'idb'; }
+      if (id) { const idx = state.guideVideos.findIndex(x => x.id === id); if (idx !== -1) state.guideVideos[idx] = { ...state.guideVideos[idx], title, desc, url: sourceType === 'url' ? url : '', sourceType }; }
+      else state.guideVideos.unshift({ id: vidId, title, desc, url: sourceType === 'url' ? url : '', sourceType, createdAt: new Date().toISOString() });
       saveState(); closeModal('videoModal'); renderGuideVideos(); showToast('Заавар бичлэг хадгалагдлаа!');
     }
     async function deleteGuideVideo(id) {
@@ -1444,10 +1615,7 @@
       saveState(); renderGuideVideos(); showToast('Бичлэг устгагдлаа.');
     }
 
-    function openPinModal() {
-      document.getElementById('pinInput').value = ''; document.getElementById('pinError').style.display = 'none';
-      document.getElementById('pinModal').classList.add('open'); setTimeout(() => document.getElementById('pinInput').focus(), 100);
-    }
+    function openPinModal() { document.getElementById('pinInput').value = ''; document.getElementById('pinError').style.display = 'none'; document.getElementById('pinModal').classList.add('open'); setTimeout(() => document.getElementById('pinInput').focus(), 100); }
     function verifyPin(e) {
       e.preventDefault();
       if (document.getElementById('pinInput').value.trim() === ADMIN_CODE) { closeModal('pinModal'); setAdminMode(true, true); }
@@ -1494,11 +1662,7 @@
     function renderAimagCentralCards() { renderCardGrid('aimagCentralGrid', state.aimagCentralCards, 'aimagCentral'); }
     function renderPoliceContacts() { renderCardGrid('policeContactGrid', state.policeContacts, 'police'); }
 
-    function setSoumFilter(f, btn) {
-      currentSoumFilter = f;
-      document.querySelectorAll('#soumFilterPills .pill').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active'); renderSoums();
-    }
+    function setSoumFilter(f, btn) { currentSoumFilter = f; document.querySelectorAll('#soumFilterPills .pill').forEach(p => p.classList.remove('active')); btn.classList.add('active'); renderSoums(); }
     function renderSoums() {
       const grid = document.getElementById('soumsGrid'), q = document.getElementById('soumSearchInput').value.trim().toLowerCase();
       const filtered = state.aimagSoums.filter(s => (currentSoumFilter === 'all' || s.type === currentSoumFilter) && (!q || s.name.toLowerCase().includes(q) || s.unit.toLowerCase().includes(q) || s.phone1.toLowerCase().includes(q) || (s.phone2 && s.phone2.toLowerCase().includes(q))));
@@ -1512,14 +1676,10 @@
       if (!requireAdmin()) return;
       const s = id ? state.aimagSoums.find(x => x.id === id) : null;
       document.getElementById('soumModalTitle').textContent = s ? 'Сумын мэдээлэл засах' : 'Шинэ сум / нэгж нэмэх';
-      document.getElementById('editSoumId').value = s ? s.id : '';
-      document.getElementById('soumNameInput').value = s ? s.name : '';
-      document.getElementById('soumUnitInput').value = s ? s.unit : '';
-      document.getElementById('soumTypeInput').value = s ? s.type : 'commission';
-      document.getElementById('soumPhone1Input').value = s ? s.phone1 : '';
-      document.getElementById('soumPhone2Input').value = s ? (s.phone2 || '') : '';
-      document.getElementById('soumNoteInput').value = s ? (s.note || '') : '';
-      document.getElementById('soumModal').classList.add('open');
+      document.getElementById('editSoumId').value = s ? s.id : ''; document.getElementById('soumNameInput').value = s ? s.name : '';
+      document.getElementById('soumUnitInput').value = s ? s.unit : ''; document.getElementById('soumTypeInput').value = s ? s.type : 'commission';
+      document.getElementById('soumPhone1Input').value = s ? s.phone1 : ''; document.getElementById('soumPhone2Input').value = s ? (s.phone2 || '') : '';
+      document.getElementById('soumNoteInput').value = s ? (s.note || '') : ''; document.getElementById('soumModal').classList.add('open');
     }
     function saveSoum(e) {
       e.preventDefault(); if (!requireAdmin()) return;
@@ -1550,14 +1710,11 @@
       if (p && !requireAdmin()) return;
       document.getElementById('postModal').classList.add('open');
       document.getElementById('postModalTitle').textContent = p ? 'Мэдээ засах' : 'Шинэ мэдээ / Пост оруулах';
-      document.getElementById('editPostId').value = p ? p.id : '';
-      document.getElementById('postTitleInput').value = p ? p.title : '';
+      document.getElementById('editPostId').value = p ? p.id : ''; document.getElementById('postTitleInput').value = p ? p.title : '';
       document.getElementById('postCategoryInput').value = p ? p.category : 'info';
       document.getElementById('postAuthorInput').value = p ? p.author : (isAdmin ? 'Бүрэгхангай сумын Онцгой комисс' : '');
-      document.getElementById('postContentInput').value = p ? p.content : '';
-      document.getElementById('postPinnedInput').checked = p ? !!p.pinned : false;
-      postImageData = p ? (p.image || '') : '';
-      document.getElementById('postImageInput').value = ''; updateImagePreview('post');
+      document.getElementById('postContentInput').value = p ? p.content : ''; document.getElementById('postPinnedInput').checked = p ? !!p.pinned : false;
+      postImageData = p ? (p.image || '') : ''; document.getElementById('postImageInput').value = ''; updateImagePreview('post');
     }
     function savePost(e) {
       e.preventDefault(); const id = document.getElementById('editPostId').value;
@@ -1594,13 +1751,10 @@
       if (id && !requireAdmin()) return;
       const c = id ? state.policeCases.find(x => x.id === id) : null;
       document.getElementById('caseModalTitle').textContent = c ? 'Хэрэг, зөрчил засах' : 'Хэрэг, зөрчил / Сэрэмжлүүлэг нэмэх';
-      document.getElementById('editCaseId').value = c ? c.id : '';
-      document.getElementById('caseTitleInput').value = c ? c.title : '';
-      document.getElementById('caseCategoryInput').value = c ? c.category : 'livestock';
-      document.getElementById('caseLocationInput').value = c ? c.location : '';
+      document.getElementById('editCaseId').value = c ? c.id : ''; document.getElementById('caseTitleInput').value = c ? c.title : '';
+      document.getElementById('caseCategoryInput').value = c ? c.category : 'livestock'; document.getElementById('caseLocationInput').value = c ? c.location : '';
       document.getElementById('caseAuthorInput').value = c ? c.author : (isAdmin ? 'Цагдаагийн хэсэг' : '');
-      document.getElementById('caseStatusInput').value = c ? c.status : 'investigating';
-      document.getElementById('caseDescInput').value = c ? c.desc : '';
+      document.getElementById('caseStatusInput').value = c ? c.status : 'investigating'; document.getElementById('caseDescInput').value = c ? c.desc : '';
       document.getElementById('caseModal').classList.add('open');
     }
     function saveCase(e) {
@@ -1708,6 +1862,60 @@
       updateImagePreview(target);
     }
 
+    function renderSumIntro() {
+      const container = document.getElementById('sumIntroContainer'); if (!container) return;
+      const s = state.sumIntro || DEFAULT_STATE.sumIntro;
+      const bagsHtml = (s.bags || []).map(b => `<span class="bag-chip">${ICONS.mappin} ${escapeHTML(b)}</span>`).join('');
+      container.innerHTML = `
+        <div class="section-banner">
+          <div><h2>${escapeHTML(s.bannerTitle)}</h2><p>${escapeHTML(s.bannerSubtitle)}</p></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-glass btn-sm admin-only" onclick="openEditSumIntroModal()">${ICONS.edit} Танилцуулга засах</button>
+            <button class="btn btn-primary btn-sm" onclick="goToTab('soums')">${ICONS.phone} Сумын шуурхай утас</button>
+          </div>
+        </div>
+        <div class="emergency-grid">
+          <div class="em-card"><div class="em-card-left"><span class="em-card-label">Байгуулагдсан он</span><div class="em-card-num">${escapeHTML(s.founded)}</div><span class="em-card-sub">${escapeHTML(s.foundedSub)}</span></div><div class="em-icon-box sum">${ICONS.calendar}</div></div>
+          <div class="em-card"><div class="em-card-left"><span class="em-card-label">Нийт газар нутаг</span><div class="em-card-num">${escapeHTML(s.area)}</div><span class="em-card-sub">${escapeHTML(s.areaSub)}</span></div><div class="em-icon-box med">${ICONS.compass}</div></div>
+          <div class="em-card"><div class="em-card-left"><span class="em-card-label">Хүн ам & Засаг захиргаа</span><div class="em-card-num">${escapeHTML(s.population)}</div><span class="em-card-sub">${escapeHTML(s.populationSub)}</span></div><div class="em-icon-box police">${ICONS.users}</div></div>
+          <div class="em-card"><div class="em-card-left"><span class="em-card-label">Алслагдсан зай</span><div class="em-card-num" style="font-size:18px;">${escapeHTML(s.distance)}</div><span class="em-card-sub">${escapeHTML(s.distanceSub)}</span></div><div class="em-icon-box fire">${ICONS.sum}</div></div>
+        </div>
+        <div class="card sum-intro-card">
+          <div class="card-header">
+            <h2><svg class="ico" style="color:var(--orange-600);" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>${escapeHTML(s.overviewTitle)}</h2>
+            <button class="btn btn-outline btn-xs admin-only" onclick="openEditSumIntroModal()">${ICONS.edit} Засах</button>
+          </div>
+          <div class="sum-intro-lead">${escapeHTML(s.overviewText)}</div>
+          ${bagsHtml ? `<div class="sum-bag-badges">${bagsHtml}</div>` : ''}
+        </div>
+      `;
+    }
+
+    function openEditSumIntroModal() {
+      const s = state.sumIntro || DEFAULT_STATE.sumIntro;
+      openGenericModal('Сумын танилцуулга засах', `
+        <div class="form-group"><label>Баннер гарчиг</label><input type="text" id="gSumBanTitle" class="form-control" value="${escapeHTML(s.bannerTitle)}" required /></div>
+        <div class="form-group"><label>Баннер дэд гарчиг</label><input type="text" id="gSumBanSub" class="form-control" value="${escapeHTML(s.bannerSubtitle)}" required /></div>
+        <div class="form-group"><label>Байгуулагдсан он / Тайлбар</label><input type="text" id="gSumFounded" class="form-control" value="${escapeHTML(s.founded)}" required /><input type="text" id="gSumFoundedSub" class="form-control" style="margin-top:6px;" value="${escapeHTML(s.foundedSub)}" /></div>
+        <div class="form-group"><label>Газар нутаг / Тайлбар</label><input type="text" id="gSumArea" class="form-control" value="${escapeHTML(s.area)}" required /><input type="text" id="gSumAreaSub" class="form-control" style="margin-top:6px;" value="${escapeHTML(s.areaSub)}" /></div>
+        <div class="form-group"><label>Хүн ам / Тайлбар</label><input type="text" id="gSumPop" class="form-control" value="${escapeHTML(s.population)}" required /><input type="text" id="gSumPopSub" class="form-control" style="margin-top:6px;" value="${escapeHTML(s.populationSub)}" /></div>
+        <div class="form-group"><label>Байршил, зай / Шуудангийн код</label><input type="text" id="gSumDist" class="form-control" value="${escapeHTML(s.distance)}" required /><input type="text" id="gSumDistSub" class="form-control" style="margin-top:6px;" value="${escapeHTML(s.distanceSub)}" /></div>
+        <div class="form-group"><label>Танилцуулгын гарчиг</label><input type="text" id="gSumOvTitle" class="form-control" value="${escapeHTML(s.overviewTitle)}" required /></div>
+        <div class="form-group"><label>Дэлгэрэнгүй танилцуулга</label><textarea id="gSumOvText" class="form-control" style="min-height:160px;" required>${escapeHTML(s.overviewText)}</textarea></div>
+        <div class="form-group"><label>Багууд (таслалаар тусгаарлана)</label><input type="text" id="gSumBags" class="form-control" value="${escapeHTML((s.bags || []).join(', '))}" /></div>
+      `, () => {
+        state.sumIntro = {
+          bannerTitle: document.getElementById('gSumBanTitle').value.trim(), bannerSubtitle: document.getElementById('gSumBanSub').value.trim(),
+          founded: document.getElementById('gSumFounded').value.trim(), foundedSub: document.getElementById('gSumFoundedSub').value.trim(),
+          area: document.getElementById('gSumArea').value.trim(), areaSub: document.getElementById('gSumAreaSub').value.trim(),
+          population: document.getElementById('gSumPop').value.trim(), populationSub: document.getElementById('gSumPopSub').value.trim(),
+          distance: document.getElementById('gSumDist').value.trim(), distanceSub: document.getElementById('gSumDistSub').value.trim(),
+          overviewTitle: document.getElementById('gSumOvTitle').value.trim(), overviewText: document.getElementById('gSumOvText').value.trim(),
+          bags: document.getElementById('gSumBags').value.split(',').map(x => x.trim()).filter(Boolean)
+        };
+      });
+    }
+
     function renderSumSections() {
       document.getElementById('sumInfoContainer').innerHTML = state.sumSections.map(sec => `<div class="card"><div class="card-header"><h2>${escapeHTML(sec.title)}</h2><div style="display:flex;gap:6px;"><button class="btn btn-outline btn-xs admin-only" onclick="openEditSectionTitleModal('${sec.id}')">${ICONS.edit} Гарчиг</button><button class="btn btn-primary btn-xs admin-only" onclick="openSumItemModal('${sec.id}')">${ICONS.plus} Нэмэх</button></div></div><ul class="info-list">${sec.items.map(it => `<li class="info-item"><div><strong>${escapeHTML(it.label)}:</strong> ${escapeHTML(it.text)}</div><div class="info-item-actions admin-only"><button class="btn btn-outline btn-xs" onclick="openSumItemModal('${sec.id}','${it.id}')">${ICONS.edit}</button><button class="btn btn-danger btn-xs" onclick="deleteSumItem('${sec.id}','${it.id}')">${ICONS.trash}</button></div></li>`).join('')}</ul></div>`).join('');
     }
@@ -1776,8 +1984,10 @@
       r.onload = e => {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (parsed && Array.isArray(parsed.posts)) { state = { ...structuredClone(DEFAULT_STATE), ...parsed }; saveState(); applyBackground(); renderAll(); showToast('Сэргээгдлээ!'); }
-          else showToast('Файлын бүтэц буруу байна.');
+          if (parsed && Array.isArray(parsed.posts)) {
+            state = { ...structuredClone(DEFAULT_STATE), ...parsed };
+            saveState(); applyBackground(); renderAll(); showToast('Сэргээгдлээ!');
+          } else showToast('Файлын бүтэц буруу байна.');
         } catch (err) { showToast('Алдаатай файл байна.'); }
       };
       r.readAsText(file);
