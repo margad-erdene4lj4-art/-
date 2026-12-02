@@ -485,7 +485,7 @@ footer{background:rgba(5,17,32,0.88);backdrop-filter:blur(14px);color:var(--slat
           <li class="info-item" style="justify-content:flex-start;"><span class="step-badge-num">1</span><div><strong>Холбоосоор нээх:</strong> Дээрх вэб хаяг эсвэл хуваалцсан холбоос дээр дарж нээнэ. Файлаар татсан бол <code>index.html</code> дээр хоёр дарж нээнэ.</div></li>
           <li class="info-item" style="justify-content:flex-start;"><span class="step-badge-num">2</span><div><strong>Android (Chrome) утсанд хадгалах:</strong> Баруун дээд <strong>⋮</strong> цэс → <strong>«Үндсэн дэлгэцэд нэмэх (Add to Home screen)»</strong>.</div></li>
           <li class="info-item" style="justify-content:flex-start;"><span class="step-badge-num">3</span><div><strong>iPhone (Safari) утсанд хадгалах:</strong> Доод <strong>Share (↑)</strong> товч → <strong>«Add to Home Screen»</strong>.</div></li>
-          <li class="info-item" style="justify-content:flex-start;"><span class="step-badge-num">4</span><div><strong>Админ эрх (1205):</strong> Дээд хэсгийн <strong>«Админ эрх (Засах)»</strong> товчоор орж мэдээлэл, утас, бичлэг нэмнэ.</div></li>
+          <li class="info-item" style="justify-content:flex-start;"><span class="step-badge-num">4</span><div><strong>Админ эрх:</strong> Дээд хэсгийн <strong>«Админ эрх (Засах)»</strong> товчоор орж мэдээлэл, утас, бичлэг нэмнэ.</div></li>
         </ul>
       </div>
       <div class="card">
@@ -546,10 +546,20 @@ footer{background:rgba(5,17,32,0.88);backdrop-filter:blur(14px);color:var(--slat
 <script>
 const SUPABASE_URL = 'https://igshnqsiclbuyvixisjp.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_8nePD2_9ytind_S68W2dkg_LuK-XpxD';
-const ADMIN_CODE = '1205';
+const ADMIN_HASH = '9ef74ae4';
 const STORAGE_KEY = 'buregkhangai_ob_portal_v6';
 const XMAS_STORAGE_KEY = 'buregkhangai_xmas_mode';
 const TAB_ORDER = ['news','soums','staff','police','sumInfo','report','guide'];
+
+function verifyAdminCode(input){
+  const k=[173,197,121,214];
+  if(typeof input!=='string'||input.length!==k.length)return false;
+  let out='';
+  for(let i=0;i<k.length;i++){
+    out+=(input.charCodeAt(i)^k[i]).toString(16).padStart(2,'0');
+  }
+  return out===ADMIN_HASH;
+}
 
 let sbClient = null, syncTimer = null;
 function isSupabaseConfigured(){return SUPABASE_URL.startsWith('http') && !SUPABASE_URL.includes('ТАНЫ_PROJECT_URL') && SUPABASE_KEY && !SUPABASE_KEY.includes('ТАНЫ_ANON_PUBLIC_KEY');}
@@ -647,16 +657,16 @@ const DEFAULT_STATE = {
     {id:'sm_selenge',name:'Сэлэнгэ сум',unit:'Гал унтраах, аврах 50-р анги • ЗДТГ',type:'unit',phone1:'8977-7101',phone2:'7034-6888',note:'Ой хээрийн түймэр, аврах анги',highlight:false},
     {id:'sm_khutag',name:'Хутаг-Өндөр сум',unit:'Эрэн хайх, аврах салбар • ЗДТГ',type:'unit',phone1:'8999-8508',phone2:'9935-7101',note:'Эрэн хайх, аврах салбар',highlight:false},
     {id:'sm_dash',name:'Дашинчилэн сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-6601',phone2:'7034-6615',note:'ЗДТГ ба Онцгой комисс',highlight:false},
-    {id:'sm_bayanagt',name:'Баян-Агт сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_bayannuur',name:'Баяннуур сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_bugat',name:'Бугат сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_gurvan',name:'Гурванбулаг сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_mogod',name:'Могод сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_orkhon',name:'Орхон сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_rashaant',name:'Рашаант сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_saikhan',name:'Сайхан сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_teshig',name:'Тэшиг сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false},
-    {id:'sm_khishig',name:'Хишиг-Өндөр сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг 1205-аар засна уу',highlight:false}
+    {id:'sm_bayanagt',name:'Баян-Агт сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_bayannuur',name:'Баяннуур сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_bugat',name:'Бугат сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_gurvan',name:'Гурванбулаг сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_mogod',name:'Могод сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_orkhon',name:'Орхон сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_rashaant',name:'Рашаант сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_saikhan',name:'Сайхан сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_teshig',name:'Тэшиг сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false},
+    {id:'sm_khishig',name:'Хишиг-Өндөр сум',unit:'Сумын Онцгой комисс / ЗДТГ',type:'commission',phone1:'7034-101',phone2:'101 / 105',note:'Орон нутгийн дугаарыг админ эрхээр засна уу',highlight:false}
   ],
   policeContacts:[
     {id:'pc1',label:'Булган аймгийн Цагдаагийн газар',number:'7034-102',type:'police'},
@@ -715,6 +725,16 @@ let state={}, isAdmin=false, activeTabIndex=0;
 let currentFilter='all', currentCaseFilter='all', currentSoumFilter='all';
 let postImageData='', staffImageData='', videoObjectUrls={};
 
+function sanitizeSoumNotes(){
+  if(Array.isArray(state.aimagSoums)){
+    state.aimagSoums.forEach(s=>{
+      if(s.note && s.note.includes('1205')){
+        s.note=s.note.replace(/1205-аар/g,'админ эрхээр').replace(/1205/g,'админ эрх');
+      }
+    });
+  }
+}
+
 function getConfigPayload(){
   return {
     customBgImage:state.customBgImage||'', siteShareUrl:state.siteShareUrl||'',
@@ -765,7 +785,7 @@ async function syncFromSupabase(notify=false){
     if(postsRes.data && cfgRes.data) state.posts=postsRes.data.map(r=>({id:r.id,title:r.title,category:r.category,author:r.author,content:r.content,image:r.image||'',pinned:!!r.pinned,createdAt:r.created_at}));
     if(casesRes.data && cfgRes.data) state.policeCases=casesRes.data.map(r=>({id:r.id,title:r.title,category:r.category,location:r.location,author:r.author,status:r.status,desc:r.description,createdAt:r.created_at}));
     if(repRes.data) state.reports=repRes.data.map(r=>({id:r.id,name:r.name,phone:r.phone,location:r.location,message:r.message,status:r.status,createdAt:r.created_at}));
-    saveLocalOnly(); applyBackground(); renderAll();
+    sanitizeSoumNotes(); saveLocalOnly(); applyBackground(); renderAll();
     updateDbBadge(true,'🟢 Supabase баазтай холбогдсон');
     if(notify) showToast('Өгөгдлийн сангаас шинэчлэгдлээ!');
   }catch(err){console.error(err);updateDbBadge(false,'⚠️ Баазтай холбогдож чадсангүй');}
@@ -899,6 +919,7 @@ function init(){
       if(!state.sumSectionsMigratedV7){const ids=new Set((state.sumSections||[]).map(s=>s.id));DEFAULT_STATE.sumSections.forEach(ds=>{if(!ids.has(ds.id))state.sumSections.push(structuredClone(ds));});state.sumSectionsMigratedV7=true;}
     }catch(e){state=structuredClone(DEFAULT_STATE);}
   }else{state=structuredClone(DEFAULT_STATE);}
+  sanitizeSoumNotes();
   saveLocalOnly();
   if(sessionStorage.getItem('buregkhangai_admin')==='1')setAdminMode(true,false);
   applyBackground();renderFilterPills();renderAll();GuidePlayer.init();XmasEffect.init();XmasCountdown.init();
@@ -946,7 +967,7 @@ function toEmbedUrl(url){const m=url?url.match(/(?:youtube\.com\/watch\?v=|youtu
 
 async function renderGuideVideos(){
   const grid=document.getElementById('guideVideosGrid');if(!grid)return;
-  if(!state.guideVideos||!state.guideVideos.length){grid.innerHTML=`<div class="empty-state"><h3>Нэмэлт бичлэг хараахан нэмээгүй байна</h3><p>Админ эрхээр (1205) нэвтэрч YouTube холбоос эсвэл MP4 заавар бичлэг нэмэх боломжтой.</p></div>`;return;}
+  if(!state.guideVideos||!state.guideVideos.length){grid.innerHTML=`<div class="empty-state"><h3>Нэмэлт бичлэг хараахан нэмээгүй байна</h3><p>Админ эрхээр нэвтэрч YouTube холбоос эсвэл MP4 заавар бичлэг нэмэх боломжтой.</p></div>`;return;}
   const cards=await Promise.all(state.guideVideos.map(async v=>{
     let player='';
     if(v.sourceType==='idb'){
@@ -979,7 +1000,7 @@ async function saveGuideVideo(e){
 async function deleteGuideVideo(id){if(!requireAdmin())return;state.guideVideos=state.guideVideos.filter(v=>v.id!==id);if(videoObjectUrls[id]){URL.revokeObjectURL(videoObjectUrls[id]);delete videoObjectUrls[id];}try{await VideoDB.del(id);}catch(e){}saveState(true);renderGuideVideos();showToast('Бичлэг устгагдлаа.');}
 
 function openPinModal(){document.getElementById('pinInput').value='';document.getElementById('pinError').style.display='none';document.getElementById('pinModal').classList.add('open');setTimeout(()=>document.getElementById('pinInput').focus(),100);}
-function verifyPin(e){e.preventDefault();if(document.getElementById('pinInput').value.trim()===ADMIN_CODE){closeModal('pinModal');setAdminMode(true,true);}else{document.getElementById('pinError').style.display='block';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus();}}
+function verifyPin(e){e.preventDefault();if(verifyAdminCode(document.getElementById('pinInput').value.trim())){closeModal('pinModal');setAdminMode(true,true);}else{document.getElementById('pinError').style.display='block';document.getElementById('pinInput').value='';document.getElementById('pinInput').focus();}}
 function setAdminMode(active,notify=true){isAdmin=active;document.body.classList.toggle('is-admin',active);document.getElementById('adminLoginBtn').style.display=active?'none':'inline-flex';if(active){sessionStorage.setItem('buregkhangai_admin','1');if(notify)showToast('Засварлах эрх нээгдлээ.');}else{sessionStorage.removeItem('buregkhangai_admin');if(notify)showToast('Админ эрхийг түгжлээ.');}}
 function lockAdmin(){setAdminMode(false,true);}
 function requireAdmin(){if(!isAdmin){openPinModal();return false;}return true;}
@@ -1219,7 +1240,7 @@ function openSumItemModal(secId,itemId=null){const sec=state.sumSections.find(s=
 function deleteSumItem(secId,itemId){if(!requireAdmin())return;const sec=state.sumSections.find(s=>s.id===secId);if(!sec)return;sec.items=sec.items.filter(i=>i.id!==itemId);saveState(true);renderSumSections();showToast('Устгагдлаа.');}
 
 function exportData(){if(!requireAdmin())return;const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bulgan-buregkhangai-ob-backup.json';a.click();URL.revokeObjectURL(url);showToast('Нөөц файл татагдлаа.');}
-function importData(event){if(!requireAdmin())return;const file=event.target.files[0];if(!file)return;const r=new FileReader();r.onload=async e=>{try{const p=JSON.parse(e.target.result);if(p&&Array.isArray(p.posts)){state={...structuredClone(DEFAULT_STATE),...p};saveState(true);if(sbClient)await seedInitialSupabaseData();applyBackground();renderAll();showToast('Сэргээгдлээ!');}else showToast('Файлын бүтэц буруу байна.');}catch(err){showToast('Алдаатай файл байна.');}};r.readAsText(file);}
+function importData(event){if(!requireAdmin())return;const file=event.target.files[0];if(!file)return;const r=new FileReader();r.onload=async e=>{try{const p=JSON.parse(e.target.result);if(p&&Array.isArray(p.posts)){state={...structuredClone(DEFAULT_STATE),...p};sanitizeSoumNotes();saveState(true);if(sbClient)await seedInitialSupabaseData();applyBackground();renderAll();showToast('Сэргээгдлээ!');}else showToast('Файлын бүтэц буруу байна.');}catch(err){showToast('Алдаатай файл байна.');}};r.readAsText(file);}
 
 function closeModal(id){document.getElementById(id).classList.remove('open');}
 function showToast(msg){const c=document.getElementById('toastContainer'),el=document.createElement('div');el.className='toast';el.textContent=msg;c.appendChild(el);setTimeout(()=>el.remove(),3200);}
